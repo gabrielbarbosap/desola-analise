@@ -96,6 +96,16 @@
   .hero-meta a{color:var(--yellow); text-decoration:none;}
   .hero-meta a:hover{text-decoration:underline;}
 
+  .hero-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin-bottom:30px; position:relative;}
+  .hero-top .kicker{margin-bottom:0;}
+  .byline{display:flex; align-items:center; gap:14px; padding:10px 22px 10px 10px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,212,0,0.35);}
+  .byline-avatar{flex:none; display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:var(--yellow); font-size:26px;}
+  .byline-text{display:flex; flex-direction:column; line-height:1.25;}
+  .byline-label{font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#999;}
+  .byline strong{font-size:17px; font-weight:850; color:var(--white);}
+  .byline-role{font-size:12.5px; color:var(--yellow);}
+  .byline-role i{font-style:normal; color:#777; margin:0 3px;}
+
   /* ---------- SECTIONS ---------- */
   section{padding:52px 0;}
   section.alt{background:var(--gray-100);}
@@ -317,7 +327,17 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="kicker">Análise não-oficial • Feita por <span style="text-transform:none;">@gaabriellbarbosa</span>, anta da bola e eng. de software</span>
+    <div class="hero-top">
+      <span class="kicker">Análise não-oficial</span>
+      <div class="byline">
+        <span class="byline-avatar" aria-hidden="true">🤓</span>
+        <span class="byline-text">
+          <span class="byline-label">Feita por</span>
+          <strong>@gaabriellbarbosa</strong>
+          <span class="byline-role">anta da bola <i>•</i> eng. de software</span>
+        </span>
+      </div>
+    </div>
     <h1><em>De Sola</em>: o raio-x que ninguém pediu</h1>
     <p><b id="hero-video-count">—</b> vídeos de resenha inteira: bordão, risada, gritaria e muita boca suja.</p>
     <div class="hero-meta">
