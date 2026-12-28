@@ -500,16 +500,10 @@
   <div class="wrap">
     <h2 class="section-title">O que vem antes da risada? 😂</h2>
     <p class="section-sub">Pegamos as 6 palavras antes de cada <span class="pill">[risadas]</span> pra ver o que faz os De Solers rirem.</p>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Palavras isoladas</h3>
-        <div id="prelaugh-words" class="barchart"></div>
-      </div>
-      <div class="card">
+    <div class="card">
         <h3>Combinações de 2 palavras</h3>
         <div id="prelaugh-phrases" class="barchart"></div>
       </div>
-    </div>
   </div>
 </section>
 
@@ -946,7 +940,6 @@ setText('naoatrapning-total', fmt(DATA.nao_atrapalhar_ninguem.total_count));
 setText('naoatrapning-docfreq', fmt(DATA.nao_atrapalhar_ninguem.doc_freq));
 
 // ---------- PRE LAUGH ----------
-renderBarChart('prelaugh-words', DATA.pre_laugh_words.slice(0,10).map(w => ({label: `"${w.phrase}"`, count: w.count})));
 renderBarChart('prelaugh-phrases', DATA.pre_laugh_phrases.slice(0,10).map(w => ({label: `"${w.phrase}"`, count: w.count})));
 
 // ---------- LAUGH / SCREAM ----------
