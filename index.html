@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De Sola — Painel de Bordões &amp; Zoeira</title>
+<title>De Sola — Painel de Bordões &amp; Resenha</title>
 <style>
   :root{
     --yellow:#FFD400;
@@ -144,6 +144,9 @@
   .stat-tile .lbl{font-size:13.5px; color:#d6d6d6; font-weight:600;}
   .stat-tile .sub{font-size:12px; color:#999; margin-top:6px;}
 
+  .stat-tile.highlight{background:var(--yellow);}
+  .stat-tile.highlight .num, .stat-tile.highlight .lbl, .stat-tile.highlight .sub{color:var(--black);}
+
   /* ---------- CARDS ---------- */
   .card{
     background:var(--white);
@@ -233,6 +236,74 @@
   .lift-pos{color:#8a6d00; font-weight:800;}
   .lift-neg{color:var(--gray-600); font-weight:800;}
 
+  /* ---------- PALPITE ---------- */
+  .guess{background:var(--black); color:#fff; border-radius:var(--radius); padding:40px 24px; text-align:center;}
+  .guess h2{margin:0 0 8px; font-size:26px; font-weight:850;}
+  .guess p{margin:0 auto 22px; max-width:520px; color:#d6d6d6;}
+  .guess form{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .guess input{font:inherit; font-size:22px; font-weight:800; text-align:center; width:220px; padding:10px 14px; border-radius:999px; border:2px solid var(--yellow); background:#fff; color:var(--black);}
+  .guess button{font:inherit; font-weight:800; padding:11px 24px; border-radius:999px; border:2px solid var(--yellow); background:var(--yellow); color:var(--black); cursor:pointer;}
+  .guess button.ghost{background:transparent; color:var(--yellow); margin-top:18px;}
+  .guess-result{display:none;}
+  .guess.done form{display:none;}
+  .guess.done .guess-result{display:block; animation:surge .7s cubic-bezier(.16,.84,.44,1) both;}
+  @media (prefers-reduced-motion:reduce){ .guess.done .guess-result{animation:none;} }
+  .guess-number{font-size:clamp(56px,12vw,120px); font-weight:900; color:var(--yellow); line-height:1; font-variant-numeric:tabular-nums;}
+  .guess-verdict{font-size:18px; font-weight:700; margin-top:14px; opacity:0; transition:opacity .6s;}
+  .guess-verdict.show{opacity:1;}
+  @keyframes surge{from{opacity:0; transform:scale(.6);} to{opacity:1; transform:scale(1);}}
+
+  .grid-2 > *, .grid-3 > *{min-width:0;}
+  .month-options{display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px; margin-top:14px;}
+  .month-options label{display:flex; align-items:center; gap:8px; border:1px solid var(--gray-200); border-radius:8px; padding:9px 10px; font-size:13.5px; font-weight:700; cursor:pointer;}
+  .month-options label:hover{border-color:var(--black);}
+  .month-options input{width:16px; height:16px; margin:0; accent-color:var(--black); cursor:pointer;}
+  .month-result{display:none;}
+  .month-guess.done .month-options, .month-guess.done .month-ask{display:none;}
+  .month-guess.done .month-result{display:block; animation:surge .7s cubic-bezier(.16,.84,.44,1) both;}
+  .month-winner{font-size:clamp(30px,5vw,44px); font-weight:900; line-height:1.1; margin:8px 0 2px;}
+  .month-verdict{font-weight:700; margin-bottom:12px;}
+  .month-result button{font:inherit; font-size:12.5px; font-weight:800; margin-top:12px; padding:7px 14px; border-radius:999px; border:1px solid var(--black); background:var(--white); cursor:pointer;}
+  @media (prefers-reduced-motion:reduce){ .month-guess.done .month-result{animation:none;} }
+
+  /* ---------- DESTAQUE DAS INTERAÇÕES ---------- */
+  .interactive{background:var(--yellow); color:var(--black); border:3px solid var(--black); border-radius:var(--radius); box-shadow:6px 6px 0 var(--black);}
+  .interactive-badge{display:inline-block; background:var(--black); color:var(--yellow); font-weight:850; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:14px;}
+  .interactive.guess p, .interactive .card-note, .interactive.guess .guess-number{color:var(--black);}
+  .interactive.guess input{border-color:var(--black);}
+  .interactive.guess button{background:var(--black); border-color:var(--black); color:var(--yellow);}
+  .interactive.guess button.ghost{background:transparent; color:var(--black);}
+  .interactive .month-options label{background:var(--white); border:2px solid var(--black);}
+  .interactive .linechart-wrap, .interactive .barchart{background:var(--white); border-radius:10px; padding:12px;}
+  .interactive .linechart-wrap svg{width:100%; height:auto;}
+
+  /* esconde o total de risadas até alguém chutar */
+  .spoiler-laugh{display:inline-block; transition:filter .8s;}
+  body:not(.laughs-revealed) .spoiler-laugh{filter:blur(14px); user-select:none;}
+
+  .top-block{padding:34px 28px;}
+  .top-block h3{margin:0 0 8px; font-size:clamp(24px,4vw,34px); font-weight:900; line-height:1.15;}
+  .top-ask{font-size:17px; font-weight:700; margin:0;}
+  .top-block .month-options{grid-template-columns:1fr;}
+  .top-block .month-options label{font-size:15px; padding:13px 14px; line-height:1.35;}
+  .top-block .month-options input{flex:none; width:20px; height:20px;}
+  .top-block .month-verdict{font-size:19px;}
+  .top-list{list-style:none; margin:0; padding:0; counter-reset:pos; display:flex; flex-direction:column; gap:8px;}
+  .top-list li{counter-increment:pos; display:flex; align-items:center; gap:14px; background:var(--white); border-radius:10px; padding:12px 16px;}
+  .top-list li::before{content:counter(pos) "º"; flex:none; width:38px; font-size:20px; font-weight:900;}
+  .top-list .t{flex:1; font-size:14px; font-weight:700; line-height:1.35;}
+  .top-list .v{font-size:19px; font-weight:900; font-variant-numeric:tabular-nums;}
+  .top-list li:first-child{background:var(--black); color:var(--yellow); padding:20px 16px;}
+  .top-list li:first-child .t{font-size:18px;}
+  .top-list li:first-child .v{font-size:28px;}
+
+  dialog.modal{width:min(440px,calc(100vw - 32px)); padding:32px 26px; border:3px solid var(--black); border-radius:var(--radius); background:var(--yellow); color:var(--black); text-align:center; box-shadow:8px 8px 0 var(--black);}
+  dialog.modal[open]{animation:surge .4s cubic-bezier(.16,.84,.44,1) both;}
+  dialog.modal::backdrop{background:rgba(0,0,0,.75);}
+  dialog.modal p{margin:0 0 22px; font-size:21px; font-weight:850; line-height:1.3;}
+  dialog.modal button{font:inherit; font-weight:800; padding:11px 28px; border-radius:999px; border:2px solid var(--black); background:var(--black); color:var(--yellow); cursor:pointer;}
+  @media (prefers-reduced-motion:reduce){ dialog.modal[open]{animation:none;} }
+
   ::selection{background:var(--yellow); color:var(--black);}
 </style>
 </head>
@@ -240,9 +311,9 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="kicker">Análise não-oficial • Feita por fã</span>
-    <h1>O painel <em>de sola</em> dos bordões, gritos<br class="hide-mobile"> e xingamentos do De Sola</h1>
-    <p><b id="hero-video-count">—</b> vídeos, um raio-x completo da zoeira: bordões, risadas, gritos e boca suja.</p>
+    <span class="kicker">Análise não-oficial • Feita por <span style="text-transform:none;">@gaabriellbarbosa</span>, anta da bola e eng. de software</span>
+    <h1><em>De Sola</em>: o raio-x que ninguém pediu</h1>
+    <p><b id="hero-video-count">—</b> vídeos de resenha inteira: bordão, risada, gritaria e muita boca suja.</p>
     <div class="hero-meta">
       <span>📅 <span id="hero-daterange">—</span></span>
       <span>🎬 <a href="https://www.youtube.com/@DeSolaOficial" target="_blank" rel="noopener">@DeSolaOficial no YouTube</a></span>
@@ -254,7 +325,7 @@
 <section>
   <div class="wrap">
     <h2 class="section-title">De onde vêm esses números? 🔎</h2>
-    <p class="section-sub">Direto das legendas automáticas do YouTube, sem contar no braço.</p>
+    <p class="section-sub">Pô, mano, isso aqui foi feito em cima dos dados que o YouTube disponibiliza, tudo baseado em análise de dados.</p>
     <div class="grid-3">
       <div class="card">
         <h3>1. Transcrição</h3>
@@ -268,7 +339,7 @@
       </div>
       <div class="card">
         <h3>3. Busca de palavras</h3>
-        <p class="card-note" style="margin-bottom:0;">Bordões contados só <b>isolados</b> — "aba" não vira "abanar".</p>
+        <p class="card-note" style="margin-bottom:0;">Bordões contados só <b>isolados</b> — "abu" não vira "abuso".</p>
       </div>
     </div>
   </div>
@@ -276,29 +347,102 @@
 
 <section class="alt">
   <div class="wrap">
-    <h2 class="section-title">Os números que mais importam 📊</h2>
-    <p class="section-sub">O placar geral da zoeira, em <span id="stat-video-count-inline">—</span> vídeos analisados.</p>
-    <div class="stat-grid" id="hero-stats"></div>
+    <div class="guess interactive" id="guess">
+      <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+      <h2>Chuta aí: quantas risadas rolaram em 2026? 😂</h2>
+      <p>Manda o palpite, mano. Só depois a gente mostra o número.</p>
+      <form id="guess-form">
+        <input id="guess-input" type="text" inputmode="numeric" autocomplete="off" aria-label="Seu palpite de risadas" placeholder="seu chute" required>
+        <button type="submit">Revelar</button>
+      </form>
+      <div class="guess-result" aria-live="polite">
+        <div class="guess-number" id="guess-number">0</div>
+        <div>risadas marcadas na legenda</div>
+        <div class="guess-verdict" id="guess-verdict"></div>
+        <button type="button" class="ghost" id="guess-reset">Chutar de novo</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">"Aba" e "Abu" — os favoritos do usuário 🗣️</h2>
-    <p class="section-sub">Contagem <b>isolada</b>: só quando a palavra aparece sozinha, do jeito que é falada — sem
-      pegar carona em outras palavras parecidas.</p>
-    <div class="grid-2">
+    <h2 class="section-title">Risadas, gritos e outros barulhos 🎤</h2>
+    <p class="section-sub">Aqui ninguém chutou nada, mano: é o que o YouTube ouviu e marcou.</p>
+    <div class="grid-3">
       <div class="card">
-        <h3>"Aba"</h3>
-        <div class="big-number"><span id="aba-total" class="accent">—</span></div>
-        <p class="card-note">vezes ditas, em <span id="aba-docfreq">—</span> vídeos diferentes (<span id="aba-pct">—</span>% do total)</p>
-        <div id="aba-timeline" class="linechart-wrap"></div>
+        <h3>😂 Risadas</h3>
+        <div class="big-number"><span id="laugh-total" class="accent spoiler-laugh">—</span></div>
+        <p class="card-note">marcações de <span class="pill">[risadas]</span> em todo o corpus</p>
       </div>
       <div class="card">
-        <h3>"Abu"</h3>
-        <div class="big-number"><span id="abu-total" class="accent">—</span></div>
-        <p class="card-note">vezes ditas, em <span id="abu-docfreq">—</span> vídeos diferentes (<span id="abu-pct">—</span>% do total)</p>
-        <div id="abu-timeline" class="linechart-wrap"></div>
+        <h3>😱 Gritos</h3>
+        <div class="big-number"><span id="scream-total" class="accent">—</span></div>
+        <p class="card-note">marcações de <span class="pill">[grito]</span> — a maioria, ninguém sabe por quê</p>
+      </div>
+      <div class="card">
+        <h3>🎶 Outros sons</h3>
+        <div id="other-sounds" class="barchart"></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="grid-2">
+      <div class="card interactive">
+        <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+        <div class="month-guess" id="month-guess">
+          <h3>Em qual mês os De Solers mais riram? 🤔</h3>
+          <p class="card-note month-ask">Marca aí o que você acha, mano.</p>
+          <div class="month-options" id="month-options"></div>
+          <div class="month-result" aria-live="polite">
+            <div class="month-winner" id="month-winner"></div>
+            <div class="month-verdict" id="month-verdict"></div>
+            <div id="laugh-timeline" class="linechart-wrap"></div>
+            <button type="button" id="month-reset">Chutar de novo</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Vídeos mais gritados</h3>
+        <div id="scream-top" class="barchart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Quem apareceu mais? 👥</h2>
+    <p class="section-sub"><b>Ó, é estimativa, não é contagem oficial, hein.</b> Vale o vídeo em que o nome é falado pelo menos 2 vezes ou aparece no título ou na descrição. Se só falaram mal de quem faltou, conta também; se o cara tava lá e ninguém chamou pelo nome, fica de fora.</p>
+    <div class="card interactive">
+      <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+      <div class="month-guess" id="who-guess">
+        <h3>Quem mais apareceu nos vídeos de 2026? 🤔</h3>
+        <p class="card-note month-ask">Marca aí quem você acha, mano.</p>
+        <div class="month-options" id="who-options"></div>
+        <div class="month-result" aria-live="polite">
+          <div class="month-winner" id="who-winner"></div>
+          <div class="month-verdict" id="who-verdict"></div>
+          <p class="card-note">Vídeos por integrante (aproximado)</p>
+          <div id="presence" class="barchart"></div>
+          <button type="button" id="who-reset">Chutar de novo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">O que vem antes da risada? 😂</h2>
+    <p class="section-sub">Pegamos as 6 palavras antes de cada <span class="pill">[risadas]</span> pra ver o que faz os De Solers rirem.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Palavras isoladas</h3>
+        <div id="prelaugh-words" class="barchart"></div>
+      </div>
+      <div class="card">
+        <h3>Combinações de 2 palavras</h3>
+        <div id="prelaugh-phrases" class="barchart"></div>
       </div>
     </div>
   </div>
@@ -307,7 +451,7 @@
 <section class="alt">
   <div class="wrap">
     <h2 class="section-title">"A mano" / "Ah mano" 😮‍💨</h2>
-    <p class="section-sub">Juntamos as duas grafias — no fim das contas é a mesma expressão.</p>
+    <p class="section-sub">Ah mano, é tudo a mesma coisa, então juntamos as duas e acabou.</p>
     <div class="grid-2">
       <div class="card">
         <h3>Total combinado</h3>
@@ -328,8 +472,23 @@
 
 <section>
   <div class="wrap">
+    <h2 class="section-title">"Abu" 🗣️</h2>
+    <p class="section-sub">Pera aí: só vale a palavra <b>sozinha</b>, do jeito que eles falam. "Abuso" não entra, moleque.</p>
+    <div>
+      <div class="card">
+        <h3>"Abu"</h3>
+        <div class="big-number"><span id="abu-total" class="accent">—</span></div>
+        <p class="card-note">vezes ditas, em <span id="abu-docfreq">—</span> vídeos diferentes (<span id="abu-pct">—</span>% do total). Mas já tá em desuso, mano: em dezembro não teve nenhuma.</p>
+        <div id="abu-timeline" class="linechart-wrap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
     <h2 class="section-title">"Não quero atrapalhar..." 🙅</h2>
-    <p class="section-sub">A frase educada que sempre antecede uma zoeira.</p>
+    <p class="section-sub">O cara é educado, pede licença... e logo depois vem a paulada.</p>
     <div class="grid-2">
       <div class="card">
         <h3>"não quero atrapalhar"</h3>
@@ -345,64 +504,18 @@
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <h2 class="section-title">O que vem antes da risada? 😂</h2>
-    <p class="section-sub">Olhamos as 6 palavras antes de cada marcação <span class="pill">[risadas]</span> da legenda
-      automática e vimos o que mais se repete.</p>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Palavras isoladas</h3>
-        <div id="prelaugh-words" class="barchart"></div>
-      </div>
-      <div class="card">
-        <h3>Combinações de 2 palavras</h3>
-        <div id="prelaugh-phrases" class="barchart"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap">
-    <h2 class="section-title">Risadas, gritos e outros barulhos 🎤</h2>
-    <p class="section-sub">Direto das marcações automáticas de áudio do YouTube — nada estimado, é o que a IA de legenda
-      detectou no som.</p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>😂 Risadas</h3>
-        <div class="big-number"><span id="laugh-total" class="accent">—</span></div>
-        <p class="card-note">marcações de <span class="pill">[risadas]</span> em todo o corpus</p>
-      </div>
-      <div class="card">
-        <h3>😱 Gritos</h3>
-        <div class="big-number"><span id="scream-total" class="accent">—</span></div>
-        <p class="card-note">marcações de <span class="pill">[grito]</span> — a maioria, ninguém sabe por quê</p>
-      </div>
-      <div class="card">
-        <h3>🎶 Outros sons</h3>
-        <div id="other-sounds" class="barchart"></div>
-      </div>
-    </div>
-    <div class="divider"></div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Risadas ao longo do tempo</h3>
-        <div id="laugh-timeline" class="linechart-wrap"></div>
-      </div>
-      <div class="card">
-        <h3>Vídeos mais gritados</h3>
-        <div id="scream-top" class="barchart"></div>
-      </div>
-    </div>
+    <h2 class="section-title">Outras manias que se repetem 🔁</h2>
+    <p class="section-sub">Os De Solers repetem tanto isso aqui que não tinha como deixar de fora.</p>
+    <div id="bonus-cards" class="grid-3"></div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
     <h2 class="section-title">Boca suja: xingamentos e palavrões 🤬</h2>
-    <p class="section-sub">Duas fontes somadas: o <b>bipe automático</b> que o YouTube já aplica em palavrões
-      (<span class="pill">[&nbsp;__&nbsp;]</span>) e uma lista própria de palavras explícitas que passaram sem bipe.</p>
+    <p class="section-sub">Calma, calma: somamos o que levou <b>bipe</b> (<span class="pill">[&nbsp;__&nbsp;]</span>) com os palavrões que passaram batido. É boca suja demais, velho.</p>
     <div class="grid-3">
       <div class="card">
         <h3>🔇 Bipado pelo YouTube</h3>
@@ -421,27 +534,61 @@
       </div>
     </div>
     <div class="divider"></div>
-    <div class="card">
-      <h3>Ranking dos palavrões (sem bipe)</h3>
-      <p class="card-note">Contagem exata por palavra, no corpus inteiro.</p>
-      <div id="swear-words" class="barchart"></div>
+    <div class="card interactive">
+      <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+      <div class="month-guess" id="swear-guess">
+        <h3>Ranking dos palavrões (sem bipe)</h3>
+        <p class="card-note month-ask">Qual deles os De Solers mais soltaram? Marca um.</p>
+        <div class="month-options" id="swear-options"></div>
+        <div class="month-result" aria-live="polite">
+          <div class="month-winner" id="swear-winner"></div>
+          <div class="month-verdict" id="swear-verdict"></div>
+          <p class="card-note">Contagem exata por palavra, no corpus inteiro.</p>
+          <p class="card-note"><b>Obs.:</b> na minha cidade "merda" é vírgula, não é palavrão, mas o YouTube identifica como palavrão.</p>
+          <div id="swear-words" class="barchart"></div>
+          <button type="button" id="swear-reset">Chutar de novo</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">Outras manias que se repetem 🔁</h2>
-    <p class="section-sub">Bônus: expressões que a gente percebeu se repetindo tanto que mereciam entrar no painel.</p>
-    <div id="bonus-cards" class="grid-3"></div>
+    <h2 class="section-title">Contas de boteco 🤓</h2>
+    <p class="section-sub">Ninguém pediu, mas a gente fez a conta assim mesmo, cara. Tudo tirado das falas e do tempo de vídeo.</p>
+    <div class="stat-grid" id="fun-stats"></div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
+    <h2 class="section-title">Os números que mais importam 📊</h2>
+    <p class="section-sub">O placar geral: <span id="stat-video-count-inline">—</span> vídeos passados a limpo.</p>
+    <div class="stat-grid" id="hero-stats"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2 class="section-title">Título bombástico dá mais visualização? 📈</h2>
-    <p class="section-sub">Cruzamos as visualizações de <span id="views-count">—</span> vídeos com características
-      do título — pontuação, tamanho, palavras-chave — pra ver o que realmente puxa audiência.</p>
+    <p class="section-sub">Será que título gritado puxa view, mano? Cruzamos <span id="views-count">—</span> vídeos com pontuação, tamanho e palavra-chave pra tirar a prova.</p>
+
+    <div class="interactive top-block">
+      <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+      <div class="month-guess" id="top-guess">
+        <h3>🏆 Top 10 dos Cortes de Sola</h3>
+        <p class="top-ask month-ask">Qual desses bombou mais, mano? Marca um.</p>
+        <div class="month-options" id="top-options"></div>
+        <div class="month-result" aria-live="polite">
+          <div class="month-verdict" id="top-verdict"></div>
+          <ol class="top-list" id="views-top-outros"></ol>
+          <button type="button" id="top-reset">Chutar de novo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
 
     <div class="grid-3" style="margin-bottom:16px;">
       <div class="card">
@@ -486,8 +633,64 @@
     <div class="divider"></div>
 
     <div class="card">
-      <h3>Top 10 vídeos mais vistos</h3>
-      <div id="views-top" class="barchart"></div>
+      <h3>Top 10 do De Sola a Dez</h3>
+      <div id="views-top-dez" class="barchart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 class="section-title" id="cortes-titulo">Cortes de Sola (data foda-se) ✂️</h2>
+    <p class="section-sub">Não quero atrapalhar ninguém, mas isso aqui é a percepção geral do ano.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏖️ Férias dos integrantes em 2026</h3>
+        <table class="dtable">
+          <tbody>
+            <tr><td>Certezas</td><td class="num">25 semanas</td></tr>
+            <tr><td>WB, Piero e Gil</td><td class="num">1 semana</td></tr>
+            <tr><td>Capita</td><td class="num">0 semanas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>🏆 Títulos dos clubes dos idiotas</h3>
+        <table class="dtable">
+          <tbody>
+            <tr><td>Gil e Capita<br><small>estadual, liberta, CDB e Taça das Américas</small></td><td class="num">4</td></tr>
+            <tr><td>Walace<br><small>estadual e brasileiro</small></td><td class="num">2</td></tr>
+            <tr><td>Piero<br><small>Supercopa</small></td><td class="num">1</td></tr>
+            <tr><td>Certezas<br><small>eu avisei</small></td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>📺 Jogos da Champions transmitidos</h3>
+        <p class="card-note">Números ilustrativos, não apurados.</p>
+        <table class="dtable">
+          <tbody>
+            <tr><td>Gil</td><td class="num">10</td></tr>
+            <tr><td>Walace</td><td class="num">6</td></tr>
+            <tr><td>Capita</td><td class="num">6</td></tr>
+            <tr><td>Piero</td><td class="num">5</td></tr>
+            <tr><td>Certezas</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card interactive">
+        <span class="interactive-badge">🎮 Sua vez: chuta aí</span>
+        <div class="month-guess" id="final-guess">
+          <h3>🔮 Quem vai pra final da Champions?</h3>
+          <p class="card-note month-ask">Marca aí quem você acha, mano.</p>
+          <div class="month-options" id="final-options"></div>
+          <div class="month-result" aria-live="polite">
+            <div class="month-winner">Certezas</div>
+            <div class="month-verdict" id="final-verdict"></div>
+            <button type="button" id="final-reset">Chutar de novo</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -496,15 +699,18 @@
   <div class="wrap foot-grid">
     <div>
       <h4>Sobre esse painel</h4>
-      <p>Análise independente e não-oficial dos vídeos públicos do canal
-        <a href="https://www.youtube.com/@DeSolaOficial" target="_blank" rel="noopener">De Sola</a>, feita a partir de
-        legendas automáticas geradas pelo YouTube. Os números refletem o que o reconhecimento de fala do YouTube
-        conseguiu captar — pode haver sub ou super-contagem em casos de fala sobreposta, sotaque forte ou áudio ruim.
-        A lista de "palavrões sem bipe" é uma curadoria própria e não pretende ser exaustiva.</p>
+      <p>Estudo independente e não-oficial, construído sobre um processo próprio de coleta e análise de dados dos vídeos
+        públicos do canal
+        <a href="https://www.youtube.com/@DeSolaOficial" target="_blank" rel="noopener">De Sola</a>. As transcrições
+        automáticas do YouTube dos vídeos de 2026 foram extraídas, processadas palavra a palavra e cruzadas com
+        títulos, duração e visualizações, seguindo critérios padronizados de contagem. A base depende do
+        reconhecimento de fala, então há margem de erro em falas sobrepostas, sotaque forte ou áudio ruim. A presença
+        dos integrantes é uma estimativa, a lista de palavrões sem bipe é uma curadoria própria e a seção Cortes de
+        Sola reflete a percepção geral do ano.</p>
     </div>
     <div>
       <h4>Metodologia rápida</h4>
-      <p>201 vídeos · legendas em português (auto-geradas) · contagens exatas por token, sem estimativas ·
+      <p><span id="footer-videos">—</span> vídeos · legendas em português (auto-geradas) · contagens exatas por token ·
         gerado em <span id="footer-generated">—</span>.</p>
     </div>
   </div>
@@ -514,8 +720,17 @@
   </div>
 </footer>
 
+<dialog class="modal" id="modal-continuar">
+  <p>Você quer continuar?</p>
+  <form method="dialog"><button value="sim">Continuar</button></form>
+</dialog>
+<dialog class="modal" id="modal-duplo">
+  <p>Ah mano, duplo clique identificado, mas vou deixar seguir.</p>
+  <form method="dialog"><button>Seguir</button></form>
+</dialog>
+
 <script>
-const DATA = {"channel": "De Sola", "channel_url": "https://www.youtube.com/@DeSolaOficial", "generated_at": "2026-08-20T18:36:27.240197+00:00", "videos_analyzed": 201, "videos_total": 201, "date_range": {"from": "20260120", "to": "20260819"}, "source_breakdown": {"server_captions": 51, "browser_extracted": 150}, "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08"], "aba": {"word": "aba", "doc_freq": 20, "doc_freq_pct": 10.0, "total_count": 28, "top_videos": [{"video_id": "6aV-RPYGjXY", "title": "QUAL É A PIOR COISA PARA SE ESQUECER NO COTIDIANO? | DE SOLA A DEZ", "date": "20260620", "count": 4}, {"video_id": "Y2uzKe33ccQ", "title": "O NEYMAR TÁ NA PRÉ-LISTA DA SELEÇÃO, MAS TÁ FORA DO PRÓXIMO JOGO! COMO ISSO AFETA AS REDES DA TNT?", "date": "20260320", "count": 2}, {"video_id": "v0KWtfhsguI", "title": "QUAL É A MAIOR ADRENALINA DO COTIDIANO? | DE SOLA A DEZ", "date": "20260520", "count": 2}, {"video_id": "79JaZ7YOzKk", "title": "QUAL FOI O MAIOR AUGE DO SÉCULO? | DE SOLA A DEZ", "date": "20260520", "count": 2}, {"video_id": "oGEWZEIdQqA", "title": "BRASIL HEXA? SIMULAMOS A COPA E CRIAMOS O BOLÃO ESPECIAL DO DE SOLA!", "date": "20260620", "count": 2}], "timeline": {"2026-01": 0, "2026-02": 2, "2026-03": 3, "2026-04": 4, "2026-05": 4, "2026-06": 8, "2026-07": 6, "2026-08": 1}}, "abu": {"word": "abu", "doc_freq": 21, "doc_freq_pct": 10.4, "total_count": 58, "top_videos": [{"video_id": "PEgelol3O3M", "title": "O DE SOLA 'DESTRUIU' A TRANSMISSÃO DA CHAMPIONS LEAGUE: ENTENDA O CASO!", "date": "20260819", "count": 11}, {"video_id": "ifGOnmFH0-M", "title": "WILTON PEREIRA FAZ HISTÓRIA E DÁ SHOW NA ABERTURA DA COPA - DE SOLA NA COPA #1", "date": "20260620", "count": 7}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260730", "count": 5}, {"video_id": "6b0Kgd7pmEE", "title": "VINI MANDA FLORES PRA VIRGÍNIA E DE SOLA CRAVA O RESULTADO DE BRASIL X MARROCOS - DE SOLA NA COPA#2", "date": "20260620", "count": 4}, {"video_id": "2V72SMjPTiA", "title": "\"NÃO É POSSÍVEL QUE ISSO ACONTECEU\" IDIOTAS ENLOUQUECEM COM SORTEIO DA COPA DO BRASIL", "date": "20260813", "count": 4}], "timeline": {"2026-01": 0, "2026-02": 0, "2026-03": 0, "2026-04": 0, "2026-05": 0, "2026-06": 15, "2026-07": 19, "2026-08": 24}}, "a_mano": {"doc_freq": 94, "doc_freq_pct": 46.8, "total_count": 171, "breakdown": {"a": 17, "ah": 154}, "top_videos": [{"video_id": "aRDzaYnrpAo", "title": "BRIGA ABSURDA ENTRE OS IDIOTAS PELO GOL ANULADO DA CROÁCIA CONTRA PORTUGAL - DE SOLA NA COPA #22", "date": "20260720", "count": 9}, {"video_id": "wQ_D8w3s4K8", "title": "O BRASFOOT VOLTOU A SER TRATADO COM CARINHO! IDIOTAS PROMETEM FOCAR E REVELAM FUTURO - BRASFOOT #16", "date": "20260620", "count": 6}, {"video_id": "7eI2hrXeSeI", "title": "DE SOLA NA COPA - EPISÓDIO FINAL: ESPANHA CAMPEÃ, ARGENTINOS TRISTES E A EMOÇÃO DOS IDIOTAS!", "date": "20260723", "count": 6}, {"video_id": "QAsQ7XQQdxI", "title": "GIL SE IRRITA COM CABELO DE ALISSON E WALACE VIRA MOTORISTA DE APLICATIVO POR UM DIA!", "date": "20260620", "count": 5}, {"video_id": "A4UTzMxPg0U", "title": "YAMAL INCONSEQUENTE, CUCURELLA MUITO FEIO E FRANÇA CHACOTA! - DE SOLA NA COPA #34", "date": "20260720", "count": 5}], "timeline": {"2026-01": 2, "2026-02": 21, "2026-03": 11, "2026-04": 11, "2026-05": 23, "2026-06": 34, "2026-07": 51, "2026-08": 18}}, "nao_atrapalhar": {"phrase": "não quero atrapalhar", "doc_freq": 22, "doc_freq_pct": 10.9, "total_count": 35, "top_videos": [{"video_id": "Xj2VCbe_1VU", "title": "OFICIAL! REVELAMOS OS 55 NOMES DA PRÉ-LISTA DO ANCELOTTI; MESMO TENDO SÓ 54, MAS DEPOIS TIVEMOS 55", "date": "20260520", "count": 3}, {"video_id": "IRgmB-k-6qU", "title": "EDIÇÃO ESPECIAL: QUAL É O MELHOR ITEM DO LEILÃO DO NEYMAR? IDIOTAS TÊM DEBATE LENDÁRIO", "date": "20260806", "count": 3}, {"video_id": "3E7Lv_1YgK0", "title": "NEYMAR FORA DA SELEÇÃO, LISTA DE UNFOLLOWS DO VINI JR E A REVOLTA DOS DESIGNERS - GILRO DE NOTÍCIAS", "date": "20260806", "count": 3}, {"video_id": "JwqomcKnQxo", "title": "IDIOTAS AGORA SÃO NEYMARZETES? REAGIMOS À TRETA E CERTEZAS É HUMILHADO!", "date": "20260819", "count": 3}, {"video_id": "PEgelol3O3M", "title": "O DE SOLA 'DESTRUIU' A TRANSMISSÃO DA CHAMPIONS LEAGUE: ENTENDA O CASO!", "date": "20260819", "count": 3}], "timeline": {"2026-01": 0, "2026-02": 1, "2026-03": 2, "2026-04": 3, "2026-05": 3, "2026-06": 4, "2026-07": 8, "2026-08": 14}}, "nao_atrapalhar_ninguem": {"phrase": "não quero atrapalhar ninguém", "doc_freq": 5, "doc_freq_pct": 2.5, "total_count": 6, "top_videos": [{"video_id": "3E7Lv_1YgK0", "title": "NEYMAR FORA DA SELEÇÃO, LISTA DE UNFOLLOWS DO VINI JR E A REVOLTA DOS DESIGNERS - GILRO DE NOTÍCIAS", "date": "20260806", "count": 2}, {"video_id": "Xj2VCbe_1VU", "title": "OFICIAL! REVELAMOS OS 55 NOMES DA PRÉ-LISTA DO ANCELOTTI; MESMO TENDO SÓ 54, MAS DEPOIS TIVEMOS 55", "date": "20260520", "count": 1}, {"video_id": "OESbp4mT1dU", "title": "TEM QUE TER MEDO DO HAALAND? REMADA É COISA DE TONTO? FRANÇA ASSUSTADORA E + - DE SOLA NA COPA #20", "date": "20260720", "count": 1}, {"video_id": "7eI2hrXeSeI", "title": "DE SOLA NA COPA - EPISÓDIO FINAL: ESPANHA CAMPEÃ, ARGENTINOS TRISTES E A EMOÇÃO DOS IDIOTAS!", "date": "20260723", "count": 1}, {"video_id": "CAh9VlzUVGo", "title": "JOGAMOS A SEMI DA COPA DO BRASIL E O ROTEIRO FOI SURREAL! - BRASFOOT #23", "date": "20260816", "count": 1}], "timeline": {"2026-01": 0, "2026-02": 0, "2026-03": 0, "2026-04": 0, "2026-05": 1, "2026-06": 0, "2026-07": 2, "2026-08": 3}}, "laugh_total": 9190, "laugh_by_video_top": [{"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260730", "count": 301}, {"video_id": "_Re9xwENrNs", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA? (PT. 4) | DE SOLA A DEZ", "date": "20260806", "count": 172}, {"video_id": "CO9mmcxrJeU", "title": "QUAL É O MELHOR VÍDEO PROTAGONIZADO PELO POVO BRASILEIRO? (PT. 3) | DE SOLA A DEZ", "date": "20260620", "count": 150}, {"video_id": "3PGW_tDAbos", "title": "VOLTA ABSURDA DO DE SOLA! MUITOS JOGOS DISPUTADOS, NOVO ESTÁDIO E SAF CHEGANDO - BRASFOOT #21", "date": "20260806", "count": 132}, {"video_id": "UxsPPpZXazo", "title": "SULA E LIBERTADORES DO MULTIVERSO? IDIOTAS ERRAM O CHAVEAMENTO NO SIMULADOR DAS OITAVAS DE FINAL!", "date": "20260812", "count": 127}, {"video_id": "Pzszt1BrMMk", "title": "ISSO NÃO É UMA SIMULAÇÃO! OS 5 IDIOTAS VOLTARAM A SE REUNIR ANTES DO PIOR JOGO - DE SOLA NA COPA #37", "date": "20260720", "count": 126}, {"video_id": "BWCO-uRKuOY", "title": "O QUE VOCÊ FARIA PARA NUNCA MAIS PRECISAR TRABALHAR? | DE SOLA A DEZ", "date": "20260220", "count": 120}, {"video_id": "q5PihoIM_Ss", "title": "COMEÇOU! REVIRAVOLTA BIZARRA NA 1º FASE DA COPA E RACHA NO ELENCO - BRASFOOT #17", "date": "20260620", "count": 119}], "laugh_timeline": {"2026-01": 82, "2026-02": 819, "2026-03": 814, "2026-04": 775, "2026-05": 1118, "2026-06": 1558, "2026-07": 2821, "2026-08": 1203}, "scream_total": 250, "scream_by_video_top": [{"video_id": "NK13UzCDUkE", "title": "O HOMEM VOLTOU! IDIOTAS ENLOUQUECEM COM A CONVOCAÇÃO DE NEYMAR! \"O DE SOLA ESTÁ VIVO!\"", "date": "20260520", "count": 14}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260730", "count": 11}, {"video_id": "CAh9VlzUVGo", "title": "JOGAMOS A SEMI DA COPA DO BRASIL E O ROTEIRO FOI SURREAL! - BRASFOOT #23", "date": "20260816", "count": 9}, {"video_id": "iIhodNNBUDw", "title": "VOCÊS NÃO VÃO ACREDITAR NO QUE ACONTECEU! DECISÕES, TRETA NO BAR E FIM DO PAULISTÃO - BRASFOOT #7", "date": "20260420", "count": 8}, {"video_id": "2gfwRwTsWKI", "title": "O MAIOR CANCELADO DO BRASIL? WALACE ABRE O CORAÇÃO E DE SOLA ANALISA AS COMEMORAÇÕES DOS CONVOCADOS", "date": "20260620", "count": 8}, {"video_id": "f7l4Bj1-kNg", "title": "O MAIOR MOMENTO DA HISTÓRIA DO DE SOLA! BRASIL X MARROCOS NA FINAL DA COPA - BRASFOOT #20", "date": "20260720", "count": 8}, {"video_id": "aRDzaYnrpAo", "title": "BRIGA ABSURDA ENTRE OS IDIOTAS PELO GOL ANULADO DA CROÁCIA CONTRA PORTUGAL - DE SOLA NA COPA #22", "date": "20260720", "count": 7}, {"video_id": "JV-cvbtu_Bo", "title": "CONQUISTAMOS A PRIMEIRA TAÇA? JOGAMOS A PRÉ-TEMPORADA MAIS INSANA DA HISTÓRIA - BRASFOOT #2", "date": "20260320", "count": 6}], "scream_timeline": {"2026-01": 0, "2026-02": 6, "2026-03": 14, "2026-04": 34, "2026-05": 50, "2026-06": 37, "2026-07": 72, "2026-08": 37}, "other_audio_cues": {"música": 511, "roncando": 477, "limpando a garganta": 401, "aplausos": 258, "suspirando": 61, "canto": 61, "tosse": 19, "choro": 4, "gemido": 3, "assobiando": 1}, "bleep_total": 23493, "bleep_by_video_top": [{"video_id": "iIhodNNBUDw", "title": "VOCÊS NÃO VÃO ACREDITAR NO QUE ACONTECEU! DECISÕES, TRETA NO BAR E FIM DO PAULISTÃO - BRASFOOT #7", "date": "20260420", "count": 310}, {"video_id": "E26oRXfJq54", "title": "CLÁSSICOS ABSURDOS, PROPOSTA DA SELEÇÃO, EX-JOGADOR REVOLTADO E EPISÓDIO LENDÁRIO - BRASFOOT #4", "date": "20260320", "count": 300}, {"video_id": "3PGW_tDAbos", "title": "VOLTA ABSURDA DO DE SOLA! MUITOS JOGOS DISPUTADOS, NOVO ESTÁDIO E SAF CHEGANDO - BRASFOOT #21", "date": "20260806", "count": 298}, {"video_id": "zrKI4NrJzmo", "title": "A HISTÓRICA BATALHA DE ITABAIANA, GRUPO RACHADO, CLÁSSICO COM O PALMEIRAS E MAIS - BRASFOOT #10", "date": "20260520", "count": 284}, {"video_id": "kQy3L1ryiuE", "title": "ESQUEMA DE LAVAGEM DE DINHEIRO BIZARRO E DECISÃO NA COPA DO BRASIL - BRASFOOT #14", "date": "20260620", "count": 284}, {"video_id": "IRgmB-k-6qU", "title": "EDIÇÃO ESPECIAL: QUAL É O MELHOR ITEM DO LEILÃO DO NEYMAR? IDIOTAS TÊM DEBATE LENDÁRIO", "date": "20260806", "count": 280}, {"video_id": "kcL58fUeVMs", "title": "🚨JOGADOR DE GIGANTE EUROPEU CONTRATADO + JOGAÇOS CONTRA O NEYMAR E FLAMENGO - BRASFOOT #22", "date": "20260809", "count": 280}, {"video_id": "sZyobwujql0", "title": "CERTEZAS E DE SOLA ENFRENTAM O FOGÃO, MENSAGEM HISTÓRICA DIRETO DA POLÔNIA E JOGAÇOS - BRASFOOT #11", "date": "20260520", "count": 274}], "explicit_swear_total": 4333, "swear_word_results": [{"word": "merda", "total_count": 2007, "doc_freq": 193, "doc_freq_pct": 96.0}, {"word": "cu", "total_count": 1050, "doc_freq": 179, "doc_freq_pct": 89.1}, {"word": "pariu", "total_count": 635, "doc_freq": 166, "doc_freq_pct": 82.6}, {"word": "caralho", "total_count": 274, "doc_freq": 132, "doc_freq_pct": 65.7}, {"word": "porra", "total_count": 96, "doc_freq": 61, "doc_freq_pct": 30.3}, {"word": "bosta", "total_count": 75, "doc_freq": 47, "doc_freq_pct": 23.4}, {"word": "merdas", "total_count": 55, "doc_freq": 40, "doc_freq_pct": 19.9}, {"word": "puta", "total_count": 41, "doc_freq": 33, "doc_freq_pct": 16.4}, {"word": "foda", "total_count": 35, "doc_freq": 30, "doc_freq_pct": 14.9}, {"word": "porras", "total_count": 34, "doc_freq": 31, "doc_freq_pct": 15.4}, {"word": "desgraça", "total_count": 23, "doc_freq": 17, "doc_freq_pct": 8.5}, {"word": "cuzinho", "total_count": 5, "doc_freq": 4, "doc_freq_pct": 2.0}, {"word": "cacete", "total_count": 2, "doc_freq": 2, "doc_freq_pct": 1.0}, {"word": "arrombado", "total_count": 1, "doc_freq": 1, "doc_freq_pct": 0.5}], "xingamentos_total": 27826, "xingamentos_timeline": {"2026-01": 578, "2026-02": 3607, "2026-03": 2827, "2026-04": 3040, "2026-05": 3304, "2026-06": 4669, "2026-07": 6653, "2026-08": 3148}, "pre_laugh_words": [{"phrase": "cara", "count": 579, "videos": 163, "video_id": "sj0VnwqRA-E", "title": "O SÃO PAULO CORRE RISCO DE CAIR ATÉ NO PAULISTA? WALACE, PIERO E GIL ANALISAM A CRISE DO TIME", "date": "20260120"}, {"phrase": "mano", "count": 435, "videos": 138, "video_id": "R2VASF8w1Gw", "title": "PAQUETÁ NO FLAMENGO? DISCUSSÃO SOBRE O MEIA VIRA IMPORTANTE DEBATE SOBRE PODER FINANCEIRO E GOLPES", "date": "20260120"}, {"phrase": "também", "count": 217, "videos": 110, "video_id": "XdxIVLSxfNY", "title": "QUAL É O APOCALIPSE MAIS DIFÍCIL DE SOBREVIVER? | DE SOLA A DEZ", "date": "20260120"}, {"phrase": "ó", "count": 198, "videos": 103, "video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260120"}, {"phrase": "bom", "count": 183, "videos": 91, "video_id": "sj0VnwqRA-E", "title": "O SÃO PAULO CORRE RISCO DE CAIR ATÉ NO PAULISTA? WALACE, PIERO E GIL ANALISAM A CRISE DO TIME", "date": "20260120"}, {"phrase": "velho", "count": 164, "videos": 92, "video_id": "bWCtN3kh1ow", "title": "XABI ALONSO DEMITIDO! FAMÍLIA GIL ANALISA VIDA AMOROSA DO ANCELOTTI E DETONA CONTRATAÇÃO DO ARBELOA", "date": "20260120"}, {"phrase": "moleque", "count": 145, "videos": 81, "video_id": "0GjU987pdEk", "title": "O PAU QUEBROU! CERTEZAS DEFENDE INOCÊNCIA DO CABELUDO DO UNITED E ATACA AMIGOS DO DE SOLA...", "date": "20260220"}, {"phrase": "hein", "count": 140, "videos": 80, "video_id": "AMVhJn_Ziq4", "title": "PIERO PERDE A LINHA COM RETORNO DE JOSÉ MARTINEZ LESIONADO! INVESTIGAMOS O MOMENTO DA LESÃO KKKKKKK", "date": "20260220"}, {"phrase": "dele", "count": 129, "videos": 83, "video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260120"}, {"phrase": "pro", "count": 110, "videos": 66, "video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260120"}, {"phrase": "cu", "count": 108, "videos": 72, "video_id": "sj0VnwqRA-E", "title": "O SÃO PAULO CORRE RISCO DE CAIR ATÉ NO PAULISTA? WALACE, PIERO E GIL ANALISAM A CRISE DO TIME", "date": "20260120"}, {"phrase": "mesmo", "count": 104, "videos": 73, "video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260120"}, {"phrase": "porque", "count": 103, "videos": 77, "video_id": "XdxIVLSxfNY", "title": "QUAL É O APOCALIPSE MAIS DIFÍCIL DE SOBREVIVER? | DE SOLA A DEZ", "date": "20260120"}, {"phrase": "vídeo", "count": 94, "videos": 55, "video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260120"}, {"phrase": "tomar", "count": 93, "videos": 68, "video_id": "R2VASF8w1Gw", "title": "PAQUETÁ NO FLAMENGO? DISCUSSÃO SOBRE O MEIA VIRA IMPORTANTE DEBATE SOBRE PODER FINANCEIRO E GOLPES", "date": "20260120"}], "pre_laugh_phrases": [{"phrase": "tomar cu", "count": 55, "videos": 44, "video_id": "bsP8yzF7wP8", "title": "COMPARAÇÃO DE TITE COM EX-NAMORADA DEIXA PIERO PISTOLA COM CERTEZAS E WALACE: \"UMA RELAÇÃO ABUSIVA\"", "date": "20260220"}, {"phrase": "todo mundo", "count": 25, "videos": 23, "video_id": "0GjU987pdEk", "title": "O PAU QUEBROU! CERTEZAS DEFENDE INOCÊNCIA DO CABELUDO DO UNITED E ATACA AMIGOS DO DE SOLA...", "date": "20260220"}, {"phrase": "limpando garganta", "count": 24, "videos": 21, "video_id": "Xj2VCbe_1VU", "title": "OFICIAL! REVELAMOS OS 55 NOMES DA PRÉ-LISTA DO ANCELOTTI; MESMO TENDO SÓ 54, MAS DEPOIS TIVEMOS 55", "date": "20260520"}, {"phrase": "ó ó", "count": 22, "videos": 18, "video_id": "ZMiWqqJJTYU", "title": "O ANCELOTTI TEM A MELHOR VIDA DO BRASIL NO MOMENTO? VICTOR GIL, PIERO E WALACE DISCUTIRAM!", "date": "20260220"}, {"phrase": "cara cara", "count": 20, "videos": 16, "video_id": "bZc5ynVgMlw", "title": "QUAL É O MASCOTE MAIS BIZARRO DO MUNDO? | DE SOLA A DEZ", "date": "20260220"}, {"phrase": "calma calma", "count": 18, "videos": 10, "video_id": "E26oRXfJq54", "title": "CLÁSSICOS ABSURDOS, PROPOSTA DA SELEÇÃO, EX-JOGADOR REVOLTADO E EPISÓDIO LENDÁRIO - BRASFOOT #4", "date": "20260320"}, {"phrase": "deus céu", "count": 16, "videos": 15, "video_id": "bsP8yzF7wP8", "title": "COMPARAÇÃO DE TITE COM EX-NAMORADA DEIXA PIERO PISTOLA COM CERTEZAS E WALACE: \"UMA RELAÇÃO ABUSIVA\"", "date": "20260220"}, {"phrase": "opa opa", "count": 15, "videos": 5, "video_id": "sZyobwujql0", "title": "CERTEZAS E DE SOLA ENFRENTAM O FOGÃO, MENSAGEM HISTÓRICA DIRETO DA POLÔNIA E JOGAÇOS - BRASFOOT #11", "date": "20260520"}, {"phrase": "copa mundo", "count": 14, "videos": 11, "video_id": "0GjU987pdEk", "title": "O PAU QUEBROU! CERTEZAS DEFENDE INOCÊNCIA DO CABELUDO DO UNITED E ATACA AMIGOS DO DE SOLA...", "date": "20260220"}, {"phrase": "pera pera", "count": 14, "videos": 7, "video_id": "wZg7XC3ba2c", "title": "CERTEZAS É O CONVIDADO DO ARQUIVO CONFIDENCIAL APÓS A ELIMINAÇÃO DO FOGÃO E É MUITO HUMILHADO", "date": "20260320"}, {"phrase": "mano cara", "count": 11, "videos": 10, "video_id": "0lZ3kX1fSvk", "title": "VINI JR VAIADO NO BERNABÉU E ENDRICK VOANDO NO LYON! GILZÃO SURTA COM TORCIDA MERENGUE!", "date": "20260220"}, {"phrase": "bom mano", "count": 11, "videos": 11, "video_id": "E26oRXfJq54", "title": "CLÁSSICOS ABSURDOS, PROPOSTA DA SELEÇÃO, EX-JOGADOR REVOLTADO E EPISÓDIO LENDÁRIO - BRASFOOT #4", "date": "20260320"}], "bonus_curiosities": [{"phrase": "tá ligado", "total_count": 1494, "doc_freq": 195, "doc_freq_pct": 97.0}, {"phrase": "pera aí", "total_count": 809, "doc_freq": 169, "doc_freq_pct": 84.1}, {"phrase": "meu irmão", "total_count": 458, "doc_freq": 166, "doc_freq_pct": 82.6}, {"phrase": "tomar cu", "total_count": 3, "doc_freq": 3, "doc_freq_pct": 1.5}], "views": {"avg_views": 144945, "median_views": 100000, "min_views": 39000, "max_views": 685000, "videos_with_data": 200, "by_question_mark": [{"label": "Com \"?\"", "avg_views": 203772, "count": 79}, {"label": "Sem \"?\"", "avg_views": 106537, "count": 121}], "by_exclaim": [{"label": "Com \"!\"", "avg_views": 110415, "count": 82}, {"label": "Sem \"!\"", "avg_views": 168941, "count": 118}], "by_caps": [{"label": "Com PALAVRA EM CAIXA ALTA", "avg_views": 144945, "count": 200}], "by_number": [{"label": "Com número", "avg_views": 122593, "count": 81}, {"label": "Sem número", "avg_views": 160160, "count": 119}], "by_quote": [{"label": "Com aspas/citação", "avg_views": 139000, "count": 25}, {"label": "Sem aspas", "avg_views": 145794, "count": 175}], "by_title_length": [{"label": "40-70 car.", "avg_views": 297538, "count": 26}, {"label": "70-100 car.", "avg_views": 124798, "count": 163}, {"label": "> 100 car.", "avg_views": 82818, "count": 11}], "keyword_impact": [{"keyword": "de sola", "avg_with": 179343, "avg_without": 106926, "count_with": 105, "lift_pct": 67.7}, {"keyword": "reagimos", "avg_with": 168600, "avg_without": 144338, "count_with": 5, "lift_pct": 16.8}, {"keyword": "mundo", "avg_with": 148357, "avg_without": 144688, "count_with": 14, "lift_pct": 2.5}, {"keyword": "walace", "avg_with": 132115, "avg_without": 146862, "count_with": 26, "lift_pct": -10.0}, {"keyword": "idiotas", "avg_with": 114812, "avg_without": 150685, "count_with": 32, "lift_pct": -23.8}, {"keyword": "brasfoot", "avg_with": 112870, "avg_without": 149113, "count_with": 23, "lift_pct": -24.3}, {"keyword": "analisam", "avg_with": 106200, "avg_without": 146984, "count_with": 10, "lift_pct": -27.7}, {"keyword": "copa", "avg_with": 107317, "avg_without": 162248, "count_with": 63, "lift_pct": -33.9}], "top_videos": [{"video_id": "MM3n16_GFmk", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA (PT. 3)? | DE SOLA A DEZ", "views": 685000, "date": "20260220"}, {"video_id": "v0KWtfhsguI", "title": "QUAL É A MAIOR ADRENALINA DO COTIDIANO? | DE SOLA A DEZ", "views": 521000, "date": "20260520"}, {"video_id": "NFmAL_bbpTY", "title": "ONDE VOCÊ VENCERIA UM PROFISSIONAL? | DE SOLA A DEZ", "views": 520000, "date": "20260220"}, {"video_id": "aK-O5e4zYfQ", "title": "QUAL É O MELHOR APELIDO 'CORNETEIRO' PARA UM JOGADOR DE FUTEBOL? | DE SOLA A DEZ", "views": 516000, "date": "20260320"}, {"video_id": "BWCO-uRKuOY", "title": "O QUE VOCÊ FARIA PARA NUNCA MAIS PRECISAR TRABALHAR? | DE SOLA A DEZ", "views": 515000, "date": "20260220"}, {"video_id": "IXrQ3OXdLnQ", "title": "O QUE PESSOAS ADULTAS NÃO TÊM O DIREITO DE FAZER? | DE SOLA A DEZ", "views": 446000, "date": "20260320"}, {"video_id": "79JaZ7YOzKk", "title": "QUAL FOI O MAIOR AUGE DO SÉCULO? | DE SOLA A DEZ", "views": 390000, "date": "20260520"}, {"video_id": "_Re9xwENrNs", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA? (PT. 4) | DE SOLA A DEZ", "views": 380000, "date": "20260806"}, {"video_id": "j4zyE_PW5Fo", "title": "O QUE FAZ MAIS FALTA NO COTIDIANO? | DE SOLA A DEZ", "views": 371000, "date": "20260520"}, {"video_id": "FnA44xANJC0", "title": "CERTEZAS, OCTAVIO, WALACE E VSR DESAFIARAM JOGADORES PROFISSIONAIS NUMA DISPUTA DE PÊNALTIS!", "views": 368000, "date": "20260320"}], "max_view_video": {"video_id": "MM3n16_GFmk", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA (PT. 3)? | DE SOLA A DEZ", "views": 685000, "date": "20260220"}, "min_view_video": {"video_id": "0lZ3kX1fSvk", "title": "VINI JR VAIADO NO BERNABÉU E ENDRICK VOANDO NO LYON! GILZÃO SURTA COM TORCIDA MERENGUE!", "views": 39000, "date": "20260220"}}};
+const DATA = {"channel": "De Sola", "channel_url": "https://www.youtube.com/@DeSolaOficial", "generated_at": "2026-12-28T15:39:33.084750+00:00", "videos_analyzed": 306, "videos_total": 306, "date_range": {"from": "20260105", "to": "20261224"}, "months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "aba": {"word": "aba", "doc_freq": 29, "doc_freq_pct": 9.5, "total_count": 43, "top_videos": [{"video_id": "6aV-RPYGjXY", "title": "QUAL É A PIOR COISA PARA SE ESQUECER NO COTIDIANO? | DE SOLA A DEZ", "date": "20260519", "count": 4}, {"video_id": "neogQwJUgP8", "title": "GILZÃO, CAPITA E PIERO ENLOUQUECEM, E WALACE FICA FELIZ APÓS A RODADA DO BRASILEIRÃO!", "date": "20260907", "count": 3}, {"video_id": "JGYc2YFTFCo", "title": "EM QUEM VOCÊ VOTARIA PARA SÍNDICO? | DE SOLA A DEZ", "date": "20261006", "count": 3}, {"video_id": "Y2uzKe33ccQ", "title": "O NEYMAR TÁ NA PRÉ-LISTA DA SELEÇÃO, MAS TÁ FORA DO PRÓXIMO JOGO! COMO ISSO AFETA AS REDES DA TNT?", "date": "20260310", "count": 2}, {"video_id": "79JaZ7YOzKk", "title": "QUAL FOI O MAIOR AUGE DO SÉCULO? | DE SOLA A DEZ", "date": "20260421", "count": 2}], "timeline": {"2026-01": 0, "2026-02": 3, "2026-03": 5, "2026-04": 5, "2026-05": 4, "2026-06": 7, "2026-07": 5, "2026-08": 2, "2026-09": 7, "2026-10": 4, "2026-11": 1, "2026-12": 0}}, "abu": {"word": "abu", "doc_freq": 26, "doc_freq_pct": 8.5, "total_count": 75, "top_videos": [{"video_id": "PEgelol3O3M", "title": "O DE SOLA 'DESTRUIU' A TRANSMISSÃO DA CHAMPIONS LEAGUE: ENTENDA O CASO!", "date": "20260818", "count": 11}, {"video_id": "ifGOnmFH0-M", "title": "WILTON PEREIRA FAZ HISTÓRIA E DÁ SHOW NA ABERTURA DA COPA - DE SOLA NA COPA #1", "date": "20260612", "count": 7}, {"video_id": "6b0Kgd7pmEE", "title": "VINI MANDA FLORES PRA VIRGÍNIA E DE SOLA CRAVA O RESULTADO DE BRASIL X MARROCOS - DE SOLA NA COPA#2", "date": "20260613", "count": 7}, {"video_id": "0kwFk_c22-E", "title": "ATUALIZAÇÃO DE NEYMAR X SORMANI, VIC LEITE NO DE SOLA FC E NOVIDADE NO GILRO DE NOTÍCIAS!", "date": "20260827", "count": 6}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "count": 5}], "timeline": {"2026-01": 0, "2026-02": 0, "2026-03": 0, "2026-04": 0, "2026-05": 0, "2026-06": 21, "2026-07": 15, "2026-08": 28, "2026-09": 8, "2026-10": 2, "2026-11": 1, "2026-12": 0}}, "a_mano": {"doc_freq": 159, "doc_freq_pct": 52.0, "total_count": 318, "top_videos": [{"video_id": "aRDzaYnrpAo", "title": "BRIGA ABSURDA ENTRE OS IDIOTAS PELO GOL ANULADO DA CROÁCIA CONTRA PORTUGAL - DE SOLA NA COPA #22", "date": "20260703", "count": 9}, {"video_id": "BL31CgVaEn0", "title": "NEYMAR COM FAIXA DE MEMPHIS, CERTEZAS IRADO COM O BOTAFOGO E ADEUS AO MESSI!", "date": "20260831", "count": 9}, {"video_id": "wQ_D8w3s4K8", "title": "O BRASFOOT VOLTOU A SER TRATADO COM CARINHO! IDIOTAS PROMETEM FOCAR E REVELAM FUTURO - BRASFOOT #16", "date": "20260605", "count": 6}, {"video_id": "7eI2hrXeSeI", "title": "DE SOLA NA COPA - EPISÓDIO FINAL: ESPANHA CAMPEÃ, ARGENTINOS TRISTES E A EMOÇÃO DOS IDIOTAS!", "date": "20260720", "count": 6}, {"video_id": "rI-vjth5K2U", "title": "WALACE SURTA APÓS VICE DO FLAMENGO ENQUANTO CERTEZAS, PIERO E GILZÃO CHORAM DE RIR!", "date": "20260227", "count": 5}], "timeline": {"2026-01": 8, "2026-02": 25, "2026-03": 11, "2026-04": 9, "2026-05": 28, "2026-06": 31, "2026-07": 53, "2026-08": 40, "2026-09": 25, "2026-10": 37, "2026-11": 43, "2026-12": 8}, "breakdown": {"a": 45, "ah": 273}}, "nao_atrapalhar": {"phrase": "não quero atrapalhar", "doc_freq": 37, "doc_freq_pct": 12.1, "total_count": 64, "top_videos": [{"video_id": "PEgelol3O3M", "title": "O DE SOLA 'DESTRUIU' A TRANSMISSÃO DA CHAMPIONS LEAGUE: ENTENDA O CASO!", "date": "20260818", "count": 5}, {"video_id": "BL31CgVaEn0", "title": "NEYMAR COM FAIXA DE MEMPHIS, CERTEZAS IRADO COM O BOTAFOGO E ADEUS AO MESSI!", "date": "20260831", "count": 4}, {"video_id": "NYjov47dnh0", "title": "VOCÊ CONHECE MAIS DO DE SOLA DO QUE OS IDIOTAS? QUIZ ESPECIAL NA GILCANA!", "date": "20260902", "count": 4}, {"video_id": "Xj2VCbe_1VU", "title": "OFICIAL! REVELAMOS OS 55 NOMES DA PRÉ-LISTA DO ANCELOTTI; MESMO TENDO SÓ 54, MAS DEPOIS TIVEMOS 55", "date": "20260512", "count": 3}, {"video_id": "NZyE0JLACng", "title": "DIA DE NEYMAR, ESCOCESES ATROPELANDO OS BRASILEIROS E A VOLTA DO PODEROSO BURRÃO-DE SOLA NA COPA #13", "date": "20260624", "count": 3}], "timeline": {"2026-01": 1, "2026-02": 2, "2026-03": 0, "2026-04": 3, "2026-05": 4, "2026-06": 8, "2026-07": 7, "2026-08": 24, "2026-09": 8, "2026-10": 3, "2026-11": 3, "2026-12": 1}}, "nao_atrapalhar_ninguem": {"phrase": "não quero atrapalhar ninguém", "doc_freq": 7, "doc_freq_pct": 2.3, "total_count": 8, "top_videos": [{"video_id": "3E7Lv_1YgK0", "title": "NEYMAR FORA DA SELEÇÃO, LISTA DE UNFOLLOWS DO VINI JR E A REVOLTA DOS DESIGNERS - GILRO DE NOTÍCIAS", "date": "20260730", "count": 2}, {"video_id": "Xj2VCbe_1VU", "title": "OFICIAL! REVELAMOS OS 55 NOMES DA PRÉ-LISTA DO ANCELOTTI; MESMO TENDO SÓ 54, MAS DEPOIS TIVEMOS 55", "date": "20260512", "count": 1}, {"video_id": "OESbp4mT1dU", "title": "TEM QUE TER MEDO DO HAALAND? REMADA É COISA DE TONTO? FRANÇA ASSUSTADORA E + - DE SOLA NA COPA #20", "date": "20260701", "count": 1}, {"video_id": "7eI2hrXeSeI", "title": "DE SOLA NA COPA - EPISÓDIO FINAL: ESPANHA CAMPEÃ, ARGENTINOS TRISTES E A EMOÇÃO DOS IDIOTAS!", "date": "20260720", "count": 1}, {"video_id": "CAh9VlzUVGo", "title": "JOGAMOS A SEMI DA COPA DO BRASIL E O ROTEIRO FOI SURREAL! - BRASFOOT #23", "date": "20260814", "count": 1}], "timeline": {"2026-01": 0, "2026-02": 0, "2026-03": 0, "2026-04": 0, "2026-05": 1, "2026-06": 0, "2026-07": 4, "2026-08": 2, "2026-09": 1, "2026-10": 0, "2026-11": 0, "2026-12": 0}}, "laugh_total": 15119, "laugh_by_video_top": [{"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "count": 301}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "count": 180}, {"video_id": "_Re9xwENrNs", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA? (PT. 4) | DE SOLA A DEZ", "date": "20260804", "count": 172}, {"video_id": "syP9dT8QQM8", "title": "LEILÃO DE NATAL DO DE SOLA: QUEM FICOU COM OS MELHORES PRESENTES DA PRODUÇÃO? KKKKKKKKKK", "date": "20261224", "count": 149}, {"video_id": "ou0dtOxwf3I", "title": "QUAL É A MELHOR E A PIOR COMIDA DE RUA? | DE SOLA A DEZ ft. PEDRO PEDRÍSSIMO", "date": "20261208", "count": 144}, {"video_id": "3PGW_tDAbos", "title": "VOLTA ABSURDA DO DE SOLA! MUITOS JOGOS DISPUTADOS, NOVO ESTÁDIO E SAF CHEGANDO - BRASFOOT #21", "date": "20260731", "count": 132}, {"video_id": "mZoANPzEk1Q", "title": "IDIOTAS CONTAM HISTÓRIAS EXCLUSIVAS DO INSANO ESPECIAL DE HALLOWEEN!", "date": "20261104", "count": 131}, {"video_id": "UxsPPpZXazo", "title": "SULA E LIBERTADORES DO MULTIVERSO? IDIOTAS ERRAM O CHAVEAMENTO NO SIMULADOR DAS OITAVAS DE FINAL!", "date": "20260810", "count": 127}], "laugh_timeline": {"2026-01": 560, "2026-02": 805, "2026-03": 904, "2026-04": 902, "2026-05": 1084, "2026-06": 1834, "2026-07": 2140, "2026-08": 1577, "2026-09": 1327, "2026-10": 1484, "2026-11": 1557, "2026-12": 945}, "scream_total": 429, "scream_by_video_top": [{"video_id": "3nHoYj5-TT0", "title": "VISITAMOS UM PRÉDIO MAL-ASSOMBRADO! CERTEZAS, GIL, CAIO, WALACE E PIERO NO ESPECIAL HALLOWEEN!", "date": "20261031", "count": 21}, {"video_id": "FnA44xANJC0", "title": "CERTEZAS, OCTAVIO, WALACE E VSR DESAFIARAM JOGADORES PROFISSIONAIS NUMA DISPUTA DE PÊNALTIS!", "date": "20260316", "count": 17}, {"video_id": "NK13UzCDUkE", "title": "O HOMEM VOLTOU! IDIOTAS ENLOUQUECEM COM A CONVOCAÇÃO DE NEYMAR! \"O DE SOLA ESTÁ VIVO!\"", "date": "20260518", "count": 14}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "count": 11}, {"video_id": "CAh9VlzUVGo", "title": "JOGAMOS A SEMI DA COPA DO BRASIL E O ROTEIRO FOI SURREAL! - BRASFOOT #23", "date": "20260814", "count": 9}, {"video_id": "mZoANPzEk1Q", "title": "IDIOTAS CONTAM HISTÓRIAS EXCLUSIVAS DO INSANO ESPECIAL DE HALLOWEEN!", "date": "20261104", "count": 9}, {"video_id": "iIhodNNBUDw", "title": "VOCÊS NÃO VÃO ACREDITAR NO QUE ACONTECEU! DECISÕES, TRETA NO BAR E FIM DO PAULISTÃO - BRASFOOT #7", "date": "20260403", "count": 8}, {"video_id": "2gfwRwTsWKI", "title": "O MAIOR CANCELADO DO BRASIL? WALACE ABRE O CORAÇÃO E DE SOLA ANALISA AS COMEMORAÇÕES DOS CONVOCADOS", "date": "20260519", "count": 8}], "scream_timeline": {"2026-01": 3, "2026-02": 17, "2026-03": 39, "2026-04": 36, "2026-05": 49, "2026-06": 31, "2026-07": 65, "2026-08": 42, "2026-09": 24, "2026-10": 36, "2026-11": 55, "2026-12": 32}, "other_audio_cues": {"roncando": 897, "música": 888, "limpando a garganta": 757, "aplausos": 491, "canto": 131, "suspirando": 127, "tosse": 41, "choro": 8, "gemido": 7, "assobiando": 2, "cantoria": 1, "sino": 1}, "bleep_total": 39635, "bleep_by_video_top": [{"video_id": "ceqFa2gWkLM", "title": "QUAL SUPER HERÓI VOCÊ GOSTARIA DE SER? | DE SOLA A DEZ", "date": "20261117", "count": 445}, {"video_id": "ou0dtOxwf3I", "title": "QUAL É A MELHOR E A PIOR COMIDA DE RUA? | DE SOLA A DEZ ft. PEDRO PEDRÍSSIMO", "date": "20261208", "count": 362}, {"video_id": "iIhodNNBUDw", "title": "VOCÊS NÃO VÃO ACREDITAR NO QUE ACONTECEU! DECISÕES, TRETA NO BAR E FIM DO PAULISTÃO - BRASFOOT #7", "date": "20260403", "count": 310}, {"video_id": "E26oRXfJq54", "title": "CLÁSSICOS ABSURDOS, PROPOSTA DA SELEÇÃO, EX-JOGADOR REVOLTADO E EPISÓDIO LENDÁRIO - BRASFOOT #4", "date": "20260313", "count": 304}, {"video_id": "3PGW_tDAbos", "title": "VOLTA ABSURDA DO DE SOLA! MUITOS JOGOS DISPUTADOS, NOVO ESTÁDIO E SAF CHEGANDO - BRASFOOT #21", "date": "20260731", "count": 298}, {"video_id": "zrKI4NrJzmo", "title": "A HISTÓRICA BATALHA DE ITABAIANA, GRUPO RACHADO, CLÁSSICO COM O PALMEIRAS E MAIS - BRASFOOT #10", "date": "20260424", "count": 284}, {"video_id": "kQy3L1ryiuE", "title": "ESQUEMA DE LAVAGEM DE DINHEIRO BIZARRO E DECISÃO NA COPA DO BRASIL - BRASFOOT #14", "date": "20260522", "count": 284}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "count": 284}], "explicit_swear_total": 6683, "swear_word_results": [{"word": "merda", "total_count": 3096, "doc_freq": 299, "doc_freq_pct": 97.7}, {"word": "cu", "total_count": 1648, "doc_freq": 277, "doc_freq_pct": 90.5}, {"word": "pariu", "total_count": 1031, "doc_freq": 264, "doc_freq_pct": 86.3}, {"word": "caralho", "total_count": 356, "doc_freq": 161, "doc_freq_pct": 52.6}, {"word": "bosta", "total_count": 161, "doc_freq": 95, "doc_freq_pct": 31.0}, {"word": "porra", "total_count": 128, "doc_freq": 80, "doc_freq_pct": 26.1}, {"word": "merdas", "total_count": 58, "doc_freq": 47, "doc_freq_pct": 15.4}, {"word": "puta", "total_count": 57, "doc_freq": 44, "doc_freq_pct": 14.4}, {"word": "foda", "total_count": 50, "doc_freq": 44, "doc_freq_pct": 14.4}, {"word": "porras", "total_count": 46, "doc_freq": 43, "doc_freq_pct": 14.1}, {"word": "desgraça", "total_count": 41, "doc_freq": 30, "doc_freq_pct": 9.8}, {"word": "cuzinho", "total_count": 6, "doc_freq": 6, "doc_freq_pct": 2.0}, {"word": "arrombado", "total_count": 3, "doc_freq": 3, "doc_freq_pct": 1.0}, {"word": "cacete", "total_count": 2, "doc_freq": 2, "doc_freq_pct": 0.7}], "xingamentos_total": 46318, "xingamentos_timeline": {"2026-01": 2563, "2026-02": 3423, "2026-03": 3051, "2026-04": 2840, "2026-05": 3420, "2026-06": 5083, "2026-07": 5018, "2026-08": 4657, "2026-09": 3663, "2026-10": 4887, "2026-11": 4918, "2026-12": 2795}, "pre_laugh_words": [{"video_id": "Tq5ctdXE3EQ", "title": "QUAL O MOMENTO MAIS ENGRAÇADO DA TELEVISÃO BRASILEIRA?  REAGIMOS E CRAVAMOS (PT.5) | DE SOLA A DEZ", "date": "20260707", "phrase": "cara", "count": 861, "videos": 250}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "mano", "count": 748, "videos": 227}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "ó", "count": 378, "videos": 171}, {"video_id": "_Re9xwENrNs", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA? (PT. 4) | DE SOLA A DEZ", "date": "20260804", "phrase": "também", "count": 360, "videos": 179}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "bom", "count": 296, "videos": 153}, {"video_id": "syP9dT8QQM8", "title": "LEILÃO DE NATAL DO DE SOLA: QUEM FICOU COM OS MELHORES PRESENTES DA PRODUÇÃO? KKKKKKKKKK", "date": "20261224", "phrase": "hein", "count": 288, "videos": 144}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "velho", "count": 267, "videos": 149}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "moleque", "count": 218, "videos": 120}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "dele", "count": 195, "videos": 129}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "phrase": "porque", "count": 190, "videos": 123}, {"video_id": "xJeznFsu9GE", "title": "SIMULAÇÃO DO BRASILEIRÃO! CRAVAMOS A POSIÇÃO DOS 20 CLUBES DA SÉRIA A 2026", "date": "20260129", "phrase": "cu", "count": 181, "videos": 116}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "mesmo", "count": 170, "videos": 119}, {"video_id": "PCsocIPdTlQ", "title": "CERTEZAS FECHA COM O PALMEIRAS; BOTAFOGO E CORINTHIANS NO PERIGO E SIMULADOR DA LIBERTADORES!", "date": "20260914", "phrase": "falou", "count": 162, "videos": 102}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "phrase": "falei", "count": 150, "videos": 105}, {"video_id": "j4zyE_PW5Fo", "title": "O QUE FAZ MAIS FALTA NO COTIDIANO? | DE SOLA A DEZ", "date": "20260505", "phrase": "olha", "count": 145, "videos": 93}], "pre_laugh_phrases": [{"video_id": "2_kbALLLWJs", "title": "CHEGOU O DIA! BRASIL X INGLATERRA NA SEMI DA COPA DO MUNDO DO DE SOLA - BRASFOOT #19", "date": "20260626", "phrase": "tomar no cu", "count": 84, "videos": 69}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "phrase": "todo mundo", "count": 47, "videos": 41}, {"video_id": "TeihqjMrmDY", "title": "CERTEZAS HUMILHADO POR POSSÍVEL REBAIXAMENTO DO FOGÃO E GILZÃO E CAPITA SÃO TETRAS DA LIBERTADORES!", "date": "20261130", "phrase": "ó ó", "count": 35, "videos": 24}, {"video_id": "_51CIRpMo5M", "title": "ABSURDO! GIL AGRIDE JOVEM DA BASE E CASO JÁ SUPERA POLÊMICAS DE NEYMAR E TCHOUAMENI - BRASFOOT #12", "date": "20260508", "phrase": "calma calma", "count": 25, "videos": 16}, {"video_id": "bqfYIBVkA-Y", "title": "A CRISE DE CONTEÚDO ACABOU! IDIOTAS IMPLORAM PARA QUE ANCELOTTI NÃO CORTE O NEYMAR!", "date": "20260528", "phrase": "boa noite", "count": 21, "videos": 17}, {"video_id": "mZoANPzEk1Q", "title": "IDIOTAS CONTAM HISTÓRIAS EXCLUSIVAS DO INSANO ESPECIAL DE HALLOWEEN!", "date": "20261104", "phrase": "vem vem", "count": 20, "videos": 9}, {"video_id": "zrKI4NrJzmo", "title": "A HISTÓRICA BATALHA DE ITABAIANA, GRUPO RACHADO, CLÁSSICO COM O PALMEIRAS E MAIS - BRASFOOT #10", "date": "20260424", "phrase": "deus céu", "count": 19, "videos": 18}, {"video_id": "_w41wPUZbKM", "title": "QUEM FAZ A MELHOR CARREIRA DE FUTEBOL? IDIOTAS TESTAM ESCOLHAS - GILCANA", "date": "20260916", "phrase": "copa mundo", "count": 19, "videos": 13}, {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "phrase": "opa opa", "count": 19, "videos": 8}, {"video_id": "ZI_QXHmpJ6g", "title": "REFORÇAMOS O TIME COM UMA ESTRELA MUNDIAL E ESTREAMOS NO PAULISTÃO! - BRASFOOT #3", "date": "20260306", "phrase": "pera pera", "count": 18, "videos": 10}, {"video_id": "uqdENq5mOls", "title": "VICTOR GIL, WALACE BORGES E PIERO ANALISAM A LISTA DOS PARTICIPANTES DO BBB 2026 E BRIGAM FEIO!", "date": "20260113", "phrase": "bom dia", "count": 18, "videos": 14}, {"video_id": "sKHC_UEjDpg", "title": "O QUE VOCÊ PREFERE? DEFINIMOS O QUE É MELHOR OU PIOR DO QUE CELEBRAR O BRASIL NO OSCAR", "date": "20260122", "phrase": "cara cara", "count": 18, "videos": 18}], "bonus_curiosities": [{"phrase": "tá ligado", "total_count": 2779, "doc_freq": 301, "doc_freq_pct": 98.4}, {"phrase": "pera aí", "total_count": 1110, "doc_freq": 234, "doc_freq_pct": 76.5}], "views": {"avg_views": 174034, "median_views": 128750, "min_views": 23578, "max_views": 751145, "videos_with_data": 306, "by_question_mark": [{"label": "Com \"?\"", "avg_views": 235307, "count": 118}, {"label": "Sem \"?\"", "avg_views": 135575, "count": 188}], "by_exclaim": [{"label": "Com \"!\"", "avg_views": 146442, "count": 144}, {"label": "Sem \"!\"", "avg_views": 198561, "count": 162}], "by_caps": [{"label": "Com PALAVRA EM CAIXA ALTA", "avg_views": 174034, "count": 306}], "by_number": [{"label": "Com número", "avg_views": 130078, "count": 112}, {"label": "Sem número", "avg_views": 199411, "count": 194}], "by_quote": [{"label": "Com aspas/citação", "avg_views": 174323, "count": 34}, {"label": "Sem aspas", "avg_views": 173998, "count": 272}], "by_title_length": [{"label": "40-70 car.", "avg_views": 293687, "count": 51}, {"label": "70-100 car.", "avg_views": 150103, "count": 255}], "keyword_impact": [{"keyword": "de sola", "avg_with": 218866, "avg_without": 137691, "count_with": 137, "lift_pct": 59.0}, {"keyword": "reagimos", "avg_with": 255170, "avg_without": 172135, "count_with": 7, "lift_pct": 48.2}, {"keyword": "mundo", "avg_with": 153926, "avg_without": 175143, "count_with": 16, "lift_pct": -12.1}, {"keyword": "idiotas", "avg_with": 153421, "avg_without": 178855, "count_with": 58, "lift_pct": -14.2}, {"keyword": "walace", "avg_with": 147847, "avg_without": 176986, "count_with": 31, "lift_pct": -16.5}, {"keyword": "analisam", "avg_with": 112928, "avg_without": 175886, "count_with": 9, "lift_pct": -35.8}, {"keyword": "brasfoot", "avg_with": 115762, "avg_without": 181560, "count_with": 35, "lift_pct": -36.2}, {"keyword": "copa", "avg_with": 113112, "avg_without": 191113, "count_with": 67, "lift_pct": -40.8}], "top_by_program": {"dez": {"total": 50, "videos": [{"video_id": "MM3n16_GFmk", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA (PT. 3)? | DE SOLA A DEZ", "date": "20260127", "views": 751145}, {"video_id": "J5AO9piozck", "title": "O QUE É MAIS DIFÍCIL DE FAZER? | DE SOLA A DEZ", "date": "20260106", "views": 668951}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "views": 636235}, {"video_id": "NJBqCBy9cdI", "title": "QUAL É O MOMENTO MAIS BIZARRO DA TV BRASILEIRA? (PT. 6) REAGIMOS E CRAVAMOS! | DE SOLA A DEZ", "date": "20260922", "views": 620743}, {"video_id": "quCHMtioMeo", "title": "QUAL É A VANTAGEM NECESSÁRIA PARA VENCER UM PROFISSIONAL? | DE SOLA A DEZ", "date": "20260901", "views": 578702}, {"video_id": "v0KWtfhsguI", "title": "QUAL É A MAIOR ADRENALINA DO COTIDIANO? | DE SOLA A DEZ", "date": "20260428", "views": 571579}, {"video_id": "aK-O5e4zYfQ", "title": "QUAL É O MELHOR APELIDO 'CORNETEIRO' PARA UM JOGADOR DE FUTEBOL? | DE SOLA A DEZ", "date": "20260303", "views": 565391}, {"video_id": "NFmAL_bbpTY", "title": "ONDE VOCÊ VENCERIA UM PROFISSIONAL? | DE SOLA A DEZ", "date": "20260203", "views": 539575}, {"video_id": "BWCO-uRKuOY", "title": "O QUE VOCÊ FARIA PARA NUNCA MAIS PRECISAR TRABALHAR? | DE SOLA A DEZ", "date": "20260217", "views": 535064}, {"video_id": "_Re9xwENrNs", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA? (PT. 4) | DE SOLA A DEZ", "date": "20260804", "views": 515102}]}, "outros": {"total": 256, "videos": [{"video_id": "QtrHuPiWi6g", "title": "'OS PIORES MINUTOS DA MINHA VIDA': VELÓRIO DE PEDRO CERTEZAS APÓS O REBAIXAMENTO DO BOTAFOGO!", "date": "20261203", "views": 718560}, {"video_id": "_w41wPUZbKM", "title": "QUEM FAZ A MELHOR CARREIRA DE FUTEBOL? IDIOTAS TESTAM ESCOLHAS - GILCANA", "date": "20260916", "views": 410654}, {"video_id": "PCiC1YX8raA", "title": "O MOMENTO MAIS ESPERADO: O PRIMEIRO SIMULADOR DO BRASILEIRÃO 2026. IDIOTAS ENLOUQUECEM COM RESULTADO", "date": "20260924", "views": 387813}, {"video_id": "FnA44xANJC0", "title": "CERTEZAS, OCTAVIO, WALACE E VSR DESAFIARAM JOGADORES PROFISSIONAIS NUMA DISPUTA DE PÊNALTIS!", "date": "20260316", "views": 374814}, {"video_id": "TeihqjMrmDY", "title": "CERTEZAS HUMILHADO POR POSSÍVEL REBAIXAMENTO DO FOGÃO E GILZÃO E CAPITA SÃO TETRAS DA LIBERTADORES!", "date": "20261130", "views": 354297}, {"video_id": "JTthswfuqCY", "title": "ANCELOTTI NÃO CONVOCA NEYMAR E WALACE DESABAFA COM CERTEZAS, PIERO E VICTOR LOPES KKKKKKKKK", "date": "20260316", "views": 349040}, {"video_id": "9wc7HlCfaIE", "title": "PEDRO CERTEZAS, VSR, OCTAVIO NETO E WALACE BORGES ENFRENTARAM PROFISSIONAIS NO BASQUETE!", "date": "20260223", "views": 313370}, {"video_id": "7ATrwk56N0g", "title": "GILZÃO PÃO DURO! IDIOTAS FAZEM LEILÃO, MONTAM TIME DE LENDAS E SE SURPREENDEM COM CAMPEÃO - GILCANA", "date": "20261125", "views": 295960}, {"video_id": "v8JeveHAtGw", "title": "CORINTHIANS É GOLEADO NO DÉRBI, CONTRATA SEEDORF E PIERO SURTA; GILZÃO ALOPRA!", "date": "20261012", "views": 280200}, {"video_id": "MvLc4TU-dtg", "title": "NEYMAR MANDA INDIRETA PARA O DE SOLA, IDIOTAS RESPONDEM E DÃO DICAS PARA O NATAL!", "date": "20261207", "views": 272880}]}}, "top_videos": [{"video_id": "MM3n16_GFmk", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA (PT. 3)? | DE SOLA A DEZ", "date": "20260127", "views": 751145}, {"video_id": "QtrHuPiWi6g", "title": "'OS PIORES MINUTOS DA MINHA VIDA': VELÓRIO DE PEDRO CERTEZAS APÓS O REBAIXAMENTO DO BOTAFOGO!", "date": "20261203", "views": 718560}, {"video_id": "J5AO9piozck", "title": "O QUE É MAIS DIFÍCIL DE FAZER? | DE SOLA A DEZ", "date": "20260106", "views": 668951}, {"video_id": "1Q_iXQ8aegE", "title": "QUAL É O MELHOR E PIOR 'PÓS' DA VIDA? | DE SOLA A DEZ ft. @canalinutilismo", "date": "20260929", "views": 636235}, {"video_id": "NJBqCBy9cdI", "title": "QUAL É O MOMENTO MAIS BIZARRO DA TV BRASILEIRA? (PT. 6) REAGIMOS E CRAVAMOS! | DE SOLA A DEZ", "date": "20260922", "views": 620743}, {"video_id": "quCHMtioMeo", "title": "QUAL É A VANTAGEM NECESSÁRIA PARA VENCER UM PROFISSIONAL? | DE SOLA A DEZ", "date": "20260901", "views": 578702}, {"video_id": "v0KWtfhsguI", "title": "QUAL É A MAIOR ADRENALINA DO COTIDIANO? | DE SOLA A DEZ", "date": "20260428", "views": 571579}, {"video_id": "aK-O5e4zYfQ", "title": "QUAL É O MELHOR APELIDO 'CORNETEIRO' PARA UM JOGADOR DE FUTEBOL? | DE SOLA A DEZ", "date": "20260303", "views": 565391}, {"video_id": "NFmAL_bbpTY", "title": "ONDE VOCÊ VENCERIA UM PROFISSIONAL? | DE SOLA A DEZ", "date": "20260203", "views": 539575}, {"video_id": "BWCO-uRKuOY", "title": "O QUE VOCÊ FARIA PARA NUNCA MAIS PRECISAR TRABALHAR? | DE SOLA A DEZ", "date": "20260217", "views": 535064}], "max_view_video": {"video_id": "MM3n16_GFmk", "title": "QUAL É O MOMENTO MAIS CONSTRANGEDOR DA TV BRASILEIRA (PT. 3)? | DE SOLA A DEZ", "date": "20260127", "views": 751145}, "min_view_video": {"video_id": "4CLC5-trp7Q", "title": "GILZÃO CONTA HISTÓRIA DO DIA EM QUE ATROPELOU FÃ E MANDA RECADO PARA O GOVERNO DE SÃO PAULO!", "date": "20260108", "views": 23578}}, "fun": {"hours": 275.8, "words": 2974523, "laughs_per_hour": 54.8, "swears_per_minute": 2.8, "seconds_per_swear": 21.4, "videos_without_laugh": 16, "dirtiest": {"video_id": "-LpFzEQ_FKA", "title": "CERTEZAS, GILZÃO, WALACE E CAPITA ENLOUQUECEM E FICAM DE LUTO APÓS ELIMINAÇÃO! - DE SOLA NA COPA #25", "date": "20260706", "per_minute": 7.62, "count": 275}, "funniest": {"video_id": "Wieu9tWmxwM", "title": "IDIOTAS REAGEM AOS MELHORES MOMENTOS DO DE SOLA NA COPA!", "date": "20260723", "per_minute": 3.54, "count": 301}, "longest_gap": {"video_id": "Xl7d4rTMBC8", "title": "PODE PEGAR COLEGA DE TRABALHO?; IRMÃO CASADO COM UMA GOLPISTA E PROBLEMAS REAIS - CONSOLA #5", "date": "20260926", "seconds": 1381, "starts_at": 1252}}, "presence": [{"name": "Gil", "videos": 227, "pct": 74}, {"name": "Piero", "videos": 217, "pct": 71}, {"name": "Certezas", "videos": 208, "pct": 68}, {"name": "Walace", "videos": 162, "pct": 53}, {"name": "Capita", "videos": 147, "pct": 48}, {"name": "Octavio", "videos": 87, "pct": 28}, {"name": "VSR", "videos": 44, "pct": 14}]};
 
 function fmt(n){ return (n||0).toLocaleString('pt-BR'); }
 function pct(n){ return (n||0).toLocaleString('pt-BR', {maximumFractionDigits:1}); }
@@ -583,7 +798,7 @@ function renderLineChart(containerId, seriesObj, {height=110, color='#FFD400'} =
   const vals = months.map(m => seriesObj[m] || 0);
   const max = Math.max(...vals, 1);
   const w = Math.max(320, months.length * 34);
-  const padL = 8, padR = 8, padT = 12, padB = 22;
+  const padL = 18, padR = 18, padT = 12, padB = 22;
   const plotW = w - padL - padR, plotH = height - padT - padB;
   const pts = vals.map((v,i) => {
     const x = padL + (months.length<=1 ? 0 : i/(months.length-1) * plotW);
@@ -613,6 +828,7 @@ setText('hero-video-count', DATA.videos_analyzed);
 setText('stat-video-count-inline', DATA.videos_analyzed);
 setText('hero-daterange', `${dateLabel(DATA.date_range.from)} — ${dateLabel(DATA.date_range.to)}`);
 setText('hero-generated', 'atualizado ' + new Date(DATA.generated_at).toLocaleDateString('pt-BR'));
+setText('footer-videos', DATA.videos_analyzed);
 setText('footer-generated', new Date(DATA.generated_at).toLocaleDateString('pt-BR'));
 
 // ---------- HERO STATS ----------
@@ -621,24 +837,20 @@ const heroStats = [
   {num: fmt(DATA.scream_total), lbl: 'Gritos detectados', sub: '[grito] na legenda'},
   {num: fmt(DATA.xingamentos_total), lbl: 'Xingamentos totais', sub: 'bipados + explícitos'},
   {num: fmt(DATA.a_mano.total_count), lbl: '"A/Ah mano"', sub: 'contagem combinada'},
-  {num: fmt(DATA.aba.total_count + DATA.abu.total_count), lbl: '"Aba" + "Abu"', sub: 'contagem isolada'},
-  {num: fmt(DATA.videos_analyzed), lbl: 'Vídeos analisados', sub: `${DATA.source_breakdown.server_captions} + ${DATA.source_breakdown.browser_extracted} fontes`},
+  {num: fmt(DATA.abu.total_count), lbl: '"Abu"', sub: 'contagem isolada'},
+  {num: fmt(DATA.videos_analyzed), lbl: 'Vídeos analisados', sub: 'com legenda automática'},
 ];
 el('hero-stats').innerHTML = heroStats.map(s => `
   <div class="stat-tile">
-    <div class="num">${s.num}</div>
+    <div class="num"><span class="${s.lbl === 'Risadas detectadas' ? 'spoiler-laugh' : ''}">${s.num}</span></div>
     <div class="lbl">${s.lbl}</div>
     <div class="sub">${s.sub}</div>
   </div>`).join('');
 
-// ---------- ABA / ABU ----------
-setText('aba-total', fmt(DATA.aba.total_count));
-setText('aba-docfreq', fmt(DATA.aba.doc_freq));
-setText('aba-pct', pct(DATA.aba.doc_freq_pct));
+// ---------- ABU ----------
 setText('abu-total', fmt(DATA.abu.total_count));
 setText('abu-docfreq', fmt(DATA.abu.doc_freq));
 setText('abu-pct', pct(DATA.abu.doc_freq_pct));
-renderLineChart('aba-timeline', DATA.aba.timeline, {height:90});
 renderLineChart('abu-timeline', DATA.abu.timeline, {height:90});
 
 // ---------- A MANO ----------
@@ -682,6 +894,30 @@ el('bonus-cards').innerHTML = DATA.bonus_curiosities.map(b => `
     <p class="card-note">em ${fmt(b.doc_freq)} vídeos (${pct(b.doc_freq_pct)}%)</p>
   </div>`).join('');
 
+// ---------- NÚMEROS ENGRAÇADOS ----------
+const F = DATA.fun;
+const clock = s => `${Math.floor(s/60)}min ${String(s%60).padStart(2,'0')}s`;
+const videoLink = v => `<a href="https://www.youtube.com/watch?v=${v.video_id}" target="_blank" rel="noopener" style="color:inherit;">${v.title}</a>`;
+el('fun-stats').innerHTML = [
+  {num: fmt(Math.round(F.laughs_per_hour)), lbl: 'Risadas por hora', sub: `em ${fmt(Math.round(F.hours))} horas de vídeo`},
+  {num: pct(F.swears_per_minute), lbl: 'Xingamentos por minuto', sub: `um a cada ${pct(F.seconds_per_swear)} segundos`},
+  {num: fmt(F.words), lbl: 'Palavras faladas', sub: 'captadas pela legenda'},
+  {num: pct(F.dirtiest.per_minute), lbl: 'Vídeo mais boca suja (por minuto)', sub: `${videoLink(F.dirtiest)} · ${fmt(F.dirtiest.count)} xingamentos`},
+  {num: pct(F.funniest.per_minute), lbl: 'Vídeo mais risonho (risadas por minuto)', sub: `${videoLink(F.funniest)} · ${fmt(F.funniest.count)} risadas`},
+  {num: clock(F.longest_gap.seconds), lbl: 'Maior trecho sem risada marcada', sub: `entre duas marcações [risadas] (só vídeos com 30+ por hora), a partir de ${clock(F.longest_gap.starts_at)} em ${videoLink(F.longest_gap)}`},
+].map(s => `
+  <div class="stat-tile ${s.lbl === 'Risadas por hora' ? 'highlight' : ''}">
+    <div class="num"><span class="${s.lbl === 'Risadas por hora' ? 'spoiler-laugh' : ''}">${s.num}</span></div>
+    <div class="lbl">${s.lbl}</div>
+    <div class="sub">${s.sub}</div>
+  </div>`).join('');
+
+// ---------- PRESENÇA (estimativa) ----------
+renderBarChart('presence', DATA.presence.map(p => ({label: p.name, count: p.videos})));
+el('presence').querySelectorAll('.bar-value').forEach((b, i) => {
+  b.textContent = `~${DATA.presence[i].videos}`;
+});
+
 // ---------- VIEWS ----------
 const V = DATA.views;
 setText('views-count', fmt(V.videos_with_data));
@@ -712,7 +948,136 @@ renderBarChart('views-length', V.by_title_length.map(b => ({label: b.label, coun
 
 renderDivergingBarChart('views-keywords', V.keyword_impact.map(k => ({label: `"${k.keyword}"`, count: k.lift_pct})), {suffix:'%'});
 
-renderBarChart('views-top', V.top_videos.map(v => ({label: v.title.slice(0,36)+'…', count: v.views})), {dark:true});
+['dez'].forEach(p => {
+  renderBarChart(`views-top-${p}`, V.top_by_program[p].videos.map(v => ({label: v.title.slice(0,60), count: v.views})), {dark:true});
+});
+
+// ---------- PALPITE DE RISADAS ----------
+let guessFrame = 0;
+el('guess-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const guess = parseInt(el('guess-input').value.replace(/\D/g, ''), 10);
+  if(isNaN(guess)){ el('guess-input').value = ''; el('guess-input').focus(); return; }
+  const real = DATA.laugh_total, diff = Math.abs(real - guess);
+  const verdict = diff === 0 ? 'Na mosca! Tá de sacanagem.'
+    : `Você chutou ${fmt(guess)}: ${diff / real <= 0.1 ? 'passou perto' : 'passou longe'}, ${fmt(diff)} ${guess < real ? 'a menos' : 'a mais'}.`;
+  el('guess').classList.add('done');
+  el('guess-verdict').textContent = '';
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now(), duration = quick ? 0 : 2500;
+  const step = now => {
+    const t = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
+    el('guess-number').textContent = fmt(Math.round(real * (1 - Math.pow(1 - t, 3))));
+    if(t < 1){ guessFrame = requestAnimationFrame(step); return; }
+    el('guess-verdict').textContent = verdict;
+    el('guess-verdict').classList.add('show');
+    document.body.classList.add('laughs-revealed');
+  };
+  guessFrame = requestAnimationFrame(step);
+});
+el('guess-reset').addEventListener('click', () => {
+  cancelAnimationFrame(guessFrame);
+  el('guess').classList.remove('done');
+  document.body.classList.remove('laughs-revealed');
+  el('guess-verdict').classList.remove('show');
+  el('guess-input').value = '';
+  el('guess-input').focus();
+});
+
+// ---------- PALPITE DO MÊS ----------
+const MONTH_NAMES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const monthName = m => MONTH_NAMES[parseInt(m.slice(5), 10) - 1];
+const topMonth = DATA.months.reduce((a, b) => DATA.laugh_timeline[b] > DATA.laugh_timeline[a] ? b : a);
+el('month-options').innerHTML = DATA.months.map(m =>
+  `<label><input type="checkbox" value="${m}">${monthName(m)}</label>`).join('');
+el('month-options').addEventListener('change', ev => {
+  const pick = ev.target.value;
+  el('month-winner').textContent = `${monthName(topMonth)}: ${fmt(DATA.laugh_timeline[topMonth])} risadas`;
+  el('month-verdict').textContent = pick === topMonth ? 'Acertou, moleque! 🎯'
+    : `Errou: você marcou ${monthName(pick)}, que teve ${fmt(DATA.laugh_timeline[pick])}.`;
+  el('month-guess').classList.add('done');
+});
+el('month-reset').addEventListener('click', () => {
+  el('month-options').querySelectorAll('input').forEach(i => i.checked = false);
+  el('month-guess').classList.remove('done');
+});
+
+// ---------- PALPITE DE PRESENÇA ----------
+const topWho = DATA.presence[0];
+el('who-options').innerHTML = DATA.presence.map(p => p.name).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  .map(n => `<label><input type="checkbox" value="${n}">${n}</label>`).join('');
+el('who-options').addEventListener('change', ev => {
+  const pick = DATA.presence.find(p => p.name === ev.target.value);
+  el('who-winner').textContent = `${topWho.name}: ~${topWho.videos} vídeos`;
+  el('who-verdict').textContent = pick.name === topWho.name ? 'Acertou, moleque! 🎯'
+    : `Errou: você marcou ${pick.name}, com ~${pick.videos}.`;
+  el('who-guess').classList.add('done');
+});
+el('who-reset').addEventListener('click', () => {
+  el('who-options').querySelectorAll('input').forEach(i => i.checked = false);
+  el('who-guess').classList.remove('done');
+});
+
+// ---------- PALPITE DA FINAL DA CHAMPIONS ----------
+el('final-options').innerHTML = ['Capita','Certezas','Gil','Piero','Walace']
+  .map(n => `<label><input type="checkbox" value="${n}">${n}</label>`).join('');
+el('final-options').addEventListener('change', ev => {
+  el('final-verdict').textContent = ev.target.value === 'Certezas'
+    ? 'Acertou, moleque! 🎯' : `Errou: você marcou ${ev.target.value}.`;
+  el('final-guess').classList.add('done');
+});
+el('final-reset').addEventListener('click', () => {
+  el('final-options').querySelectorAll('input').forEach(i => i.checked = false);
+  el('final-guess').classList.remove('done');
+});
+
+// ---------- PALPITE DO TOP 10 ----------
+const others = V.top_by_program.outros.videos;
+el('views-top-outros').innerHTML = others.map(v =>
+  `<li><span class="t">${v.title}</span><span class="v">${fmt(v.views)}</span></li>`).join('');
+// os cinco mais vistos, fora de ordem para não entregar a resposta
+el('top-options').innerHTML = [3, 1, 4, 0, 2].filter(i => others[i])
+  .map(i => `<label><input type="checkbox" value="${i}">${others[i].title}</label>`).join('');
+el('top-options').addEventListener('change', ev => {
+  const pick = others[ev.target.value];
+  el('top-verdict').textContent = ev.target.value === '0' ? 'Acertou, moleque! 🎯'
+    : `Errou: esse que você marcou teve ${fmt(pick.views)} views.`;
+  el('top-guess').classList.add('done');
+});
+el('top-reset').addEventListener('click', () => {
+  el('top-options').querySelectorAll('input').forEach(i => i.checked = false);
+  el('top-guess').classList.remove('done');
+});
+
+// ---------- MODAIS DA SEÇÃO CORTES DE SOLA ----------
+// abre uma vez por carregamento, quando o título da seção chega à tela
+const sectionWatcher = new IntersectionObserver(entries => {
+  if(!entries.some(e => e.isIntersecting)) return;
+  sectionWatcher.disconnect();
+  el('modal-continuar').showModal();
+}, {rootMargin: '0px 0px -35% 0px'});
+sectionWatcher.observe(el('cortes-titulo'));
+el('modal-continuar').addEventListener('close', () => {
+  if(el('modal-continuar').returnValue === 'sim') el('modal-duplo').showModal();
+});
+
+// ---------- PALPITE DO PALAVRÃO ----------
+const swears = DATA.swear_word_results;
+const swearCount = w => swears.find(x => x.word === w).total_count;
+// os cinco mais falados, fora de ordem para não entregar a resposta
+el('swear-options').innerHTML = swears.slice(0, 5).map(w => w.word).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  .map(w => `<label><input type="checkbox" value="${w}">${w}</label>`).join('');
+el('swear-options').addEventListener('change', ev => {
+  const pick = ev.target.value, top = swears[0];
+  el('swear-winner').textContent = `"${top.word}": ${fmt(top.total_count)} vezes`;
+  el('swear-verdict').textContent = pick === top.word ? 'Acertou, moleque! 🎯'
+    : `Errou: você marcou "${pick}", que saiu ${fmt(swearCount(pick))} vezes.`;
+  el('swear-guess').classList.add('done');
+});
+el('swear-reset').addEventListener('click', () => {
+  el('swear-options').querySelectorAll('input').forEach(i => i.checked = false);
+  el('swear-guess').classList.remove('done');
+});
 </script>
 </body>
 </html>

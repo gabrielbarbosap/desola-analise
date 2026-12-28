@@ -1,6 +1,6 @@
 # desola-analise
 
-Painel de análise não-oficial do canal [De Sola](https://www.youtube.com/@DeSolaOficial), feito a partir das legendas automáticas de 201 vídeos: bordões ("aba", "abu", "a mano"...), risadas, gritos, palavrões, o que vem antes das risadas, e a relação entre título e visualizações.
+Painel de análise não-oficial do canal [De Sola](https://www.youtube.com/@DeSolaOficial), feito a partir das legendas automáticas de todos os vídeos de 2026: bordões ("abu", "a mano"...), risadas, gritos, palavrões, o que vem antes das risadas, e a relação entre título e visualizações.
 
 ## Como publicar no GitHub Pages
 
