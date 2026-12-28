@@ -217,6 +217,8 @@ def main():
             "min_view_video": views_ref(por_views[-1]),
         },
         "fun": fun,
+        "year": {"videos": N, "minutes": round(sum(v["duration"] for v in videos) / 60),
+                 "avg_seconds": round(sum(v["duration"] for v in videos) / N)},
         "presence": estimar_presenca(videos),
     }
 
