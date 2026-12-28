@@ -886,7 +886,7 @@ el('hero-stats').innerHTML = heroStats.map(s => `
 const Y = DATA.year;
 el('year-stats').innerHTML = [
   {num: fmt(Y.videos), lbl: 'Vídeos no ano', sub: 'publicados em 2026'},
-  {num: fmt(Y.minutes), lbl: 'Minutos de vídeo', sub: `dá umas ${fmt(Math.round(Y.minutes / 60))} horas`},
+  {num: fmt(Y.minutes), lbl: 'Minutos de vídeo', sub: `São ${fmt(Math.round(Y.minutes / 60))} horas, ou ${pct(Y.minutes / 1440)} dias sem dormir, mano. Dá pra comer ${fmt(Math.floor(Y.minutes / 10))} hambúrgueres (um a cada 10 min) e pro Certezas tirar uma semana de férias, voltar e ainda emendar mais ${Math.floor(Y.minutes / 1440 - 7)} dias.`},
   {num: `${Math.floor(Y.avg_seconds / 60)}min ${String(Y.avg_seconds % 60).padStart(2, '0')}s`, lbl: 'Média por vídeo', sub: 'duração de cada um'},
 ].map(s => `
   <div class="stat-tile">
