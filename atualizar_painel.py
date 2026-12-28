@@ -13,38 +13,6 @@ RAIZ = Path(__file__).resolve().parent
 PALAVRAS_CHAVE = ["de sola", "reagimos", "mundo", "walace", "idiotas", "brasfoot", "analisam", "copa"]
 
 
-# nome: (como aparece em título/descrição, como é chamado na fala)
-INTEGRANTES = {
-    "Gil": (r"gil|gilzão|victor lopes", r"gil|gilzão|gilzinho"),
-    "Certezas": (r"certezas", r"certezas|certezinha|certezão"),
-    "Piero": (r"piero", r"piero|pierão|pierinho|pier"),
-    "Walace": (r"walace|wb", r"walace|wallace|wal|walacinho|wallacinho"),
-    "Capita": (r"capita", r"capita|capitinha"),
-    "VSR": (r"vsr", r"vsr"),
-    "Octavio": (r"oct[aá]vio", r"octavio|octávio|otávio|otavio|tavinho|otavinho"),
-}
-
-
-def texto_do_video(v):
-    """Título e descrição, sem o rodapé fixo nem as linhas que divulgam outros vídeos."""
-    d = re.split(r"(?i)programação canal|acesse o portal|\n\s*fotos?:", v.get("description") or "")[0]
-    linhas = [l for l in d.split("\n") if "http" not in l and "assista" not in l.lower()]
-    return "\n".join([v["title"], *linhas]).lower()
-
-
-def estimar_presenca(videos):
-    """Presente = chamado 2+ vezes na fala ou citado no título/descrição."""
-    nomes = dict.fromkeys(INTEGRANTES, 0)
-    for v in videos:
-        fala = " ".join(t for t in A.tokens(A.PASTA / f"{v['id']}.pt-orig.json3") if not t.startswith("["))
-        texto = texto_do_video(v)
-        for nome, (escrito, falado) in INTEGRANTES.items():
-            if len(re.findall(rf"\b(?:{falado})\b", fala)) >= 2 or re.search(rf"\b(?:{escrito})\b", texto):
-                nomes[nome] += 1
-    return sorted(({"name": n, "videos": q, "pct": round(100 * q / len(videos))}
-                   for n, q in nomes.items()), key=lambda x: -x["videos"])
-
-
 def ref(v, **extra):
     return {"video_id": v["id"], "title": v["title"], "date": v["upload_date"], **extra}
 
@@ -219,7 +187,7 @@ def main():
         "fun": fun,
         "year": {"videos": N, "minutes": round(sum(v["duration"] for v in videos) / 60),
                  "avg_seconds": round(sum(v["duration"] for v in videos) / N)},
-        "presence": estimar_presenca(videos),
+        "sheet": json.loads((RAIZ / "dados_planilha.json").read_text(encoding="utf-8")),
     }
 
     pagina = RAIZ / "index.html"
