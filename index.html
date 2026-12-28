@@ -340,6 +340,13 @@
   .spotlight .top-list li:first-child a{font-size:15px; background:var(--black); color:var(--yellow); padding:10px 18px; border-radius:999px; text-decoration:none;}
   .spotlight .top-list li:first-child .v{font-size:clamp(34px,6vw,60px);}
   .spotlight .example-quote{color:#aaa;}
+  /* 2º e 3º também em destaque; do 4º em diante só no "ver mais" */
+  .spotlight .top-list li:nth-child(2), .spotlight .top-list li:nth-child(3){background:#fff3b0; border:3px solid var(--yellow); padding:22px 20px;}
+  .spotlight .top-list.peaks li:nth-child(2) .t, .spotlight .top-list.peaks li:nth-child(3) .t{font-size:clamp(16px,2.4vw,20px);}
+  .spotlight .top-list li:nth-child(2) .v, .spotlight .top-list li:nth-child(3) .v{font-size:clamp(28px,4.5vw,40px);}
+  .top-list.peaks.collapsed li:nth-child(n+4){display:none;}
+  .peaks-more{display:block; margin:20px auto 0; font:inherit; font-weight:800; font-size:15px; padding:12px 28px; border-radius:999px; border:2px solid var(--yellow); background:transparent; color:var(--yellow); cursor:pointer;}
+  .peaks-more:hover{background:var(--yellow); color:var(--black);}
 
   ::selection{background:var(--yellow); color:var(--black);}
 </style>
@@ -400,6 +407,16 @@
   </div>
 </section>
 
+<section class="spotlight">
+  <div class="wrap">
+    <h2 class="section-title">Os picos do ano 🔥</h2>
+    <p class="section-sub">Os trechos que a galera mais voltou pra rever, mano. Quanto maior o número, mais forte foi o pico. Clica e vai direto no momento.</p>
+    <ol class="top-list peaks collapsed" id="peaks"></ol>
+    <button type="button" class="peaks-more" id="peaks-more" aria-expanded="false" aria-controls="peaks">Ver mais: top 10</button>
+    <p class="example-quote">Entram os 229 vídeos de Cortes, Brasfoot, Gilcana e Consola. Picos no primeiro minuto ficaram de fora, porque ali é a abertura.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="guess interactive" id="guess">
@@ -417,15 +434,6 @@
         <button type="button" class="ghost" id="guess-reset">Chutar de novo</button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="spotlight">
-  <div class="wrap">
-    <h2 class="section-title">Os picos do ano 🔥</h2>
-    <p class="section-sub">Os trechos que a galera mais voltou pra rever, mano. Quanto maior o número, mais forte foi o pico. Clica e vai direto no momento.</p>
-    <ol class="top-list peaks" id="peaks"></ol>
-    <p class="example-quote">Entram os 229 vídeos de Cortes, Brasfoot, Gilcana e Consola. Picos no primeiro minuto ficaram de fora, porque ali é a abertura.</p>
   </div>
 </section>
 
@@ -989,6 +997,12 @@ el('peaks').innerHTML = DATA.sheet.peaks.map(k => `
       <span class="ctx">${esc(k.context)}</span>
       <a href="https://www.youtube.com/watch?v=${k.video_id}&t=${k.seconds}s" target="_blank" rel="noopener">▶ Ver no minuto ${k.time}</a></span>
     <span class="v">${pct(k.intensity)}x</span></li>`).join('');
+
+el('peaks-more').addEventListener('click', () => {
+  const closed = el('peaks').classList.toggle('collapsed');
+  el('peaks-more').textContent = closed ? 'Ver mais: top 10' : 'Ver menos';
+  el('peaks-more').setAttribute('aria-expanded', String(!closed));
+});
 
 // ---------- PRESENÇA ----------
 renderBarChart('presence', DATA.sheet.presence.map(p => ({label: p.name, count: p.videos})));
